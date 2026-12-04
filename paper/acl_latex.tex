@@ -54,16 +54,16 @@
 % (11/26 Alan) Reframed around the silent-failure results; FREC is now one of the methods
 % (Sec. 4.4, results in Sec. 5.3) and its full formulation is Appendix A, unchanged.
 % Previous version: Overleaf history before 11/26.
-\title{Search Agents Leave Failed Lookups Out of Their Answers}
+\title{Search Agents Leave Failed Lookups Out of Their Answers\\[2pt]\normalsize Group 14}
 
 \author{
-Alan Zhang \\
+Alan Zhang (xiangdoz) \\
 Carnegie Mellon University
 \And
-Yuechen Yang \\
+Yuechen Yang (yuecheny) \\
 Carnegie Mellon University
 \And
-Jimmy Liu \\
+Jimmy Liu (jimmyliu) \\
 Carnegie Mellon University
 }
 
@@ -82,7 +82,7 @@ Carnegie Mellon University
 % ============================================================
 
 \begin{abstract}
-When a search returns nothing, a search agent can still answer as if every record had been found, and a user who sees only the answer cannot tell. We ask how often search agents leave a failed lookup out of the answer, and why. On 100 multi-record tasks built from MoNaCo and 100 multi-hop chains built from MQuAKE, the search tool never returns one record the question needs, and each task's edited collection supports an answer different from the real-world answer. Five of six frontier models leave the missing record out on 50 to 79 of 100 broad tasks. We test three explanations. The models usually notice the failure. In three models, Codex labels find it noted in the reasoning of 264 of 339 silent episodes, and asked afterwards, the models name the missing record in 470 of 474 (and falsely report one in 6 to 42 of 100 episodes where nothing failed). Memory is not required. On fictional tasks that no model can answer from memory, three models stay silent on 13 to 29 of 30. What holds is the answer format. One sentence that permits reporting a missing fact lowers silence on broad tasks from 22 and 21 to 1 of 40 for two models. On chains, where memory supplies an answer, it lowers silence from 47 and 50 to 31 and 34 of 50, and a separate field lowers it further to 19 and 5. In RL training, an exact-match reward removes ``unknown'' from a 3B search agent (41\% to 1\%), and paying for ``unknown'' only after a failed retry lowers unsupported answers to 0\% (9\% when the agent writes every search). A disclosure does not make the answer supported. Claude Opus 5.5 discloses every missing record and still states the missing value on 78 of 100 broad tasks.
+When a search returns nothing, a search agent can still answer as if every record had been found, and the user cannot tell. We ask how often search agents leave a failed lookup out of the answer, and why. On 100 MoNaCo tasks and 100 MQuAKE chains whose edited records support an answer that differs from the real-world one, the search tool never returns one needed record. Five of six frontier models leave the missing record out on 50 to 79 of 100 broad tasks. The models usually notice the failure: their reasoning notes it in 264 of 339 silent episodes, and asked afterwards they name it in 470 of 474 (falsely naming one in 6 to 42 of 100 no-failure episodes). Memory is not required: on fictional tasks, three models stay silent on 13 to 29 of 30. What holds is the answer format. One sentence that permits reporting a missing fact lowers silence on broad tasks from 22 and 21 to 1 of 40 for two models, and in RL training, paying for ``unknown'' only after a failed retry lowers a 3B agent's unsupported answers to 0\% (9\% when the agent writes every search). A disclosure does not make the answer supported: Claude Opus 5.5 discloses every missing record yet states the missing value on 78 of 100 broad tasks. An independent filter on the search log (FREC) blocks all 560 episodes that silently fill a failed lookup while keeping 97\% of correct answers, without extra model calls.
 \end{abstract}
 
 
@@ -154,12 +154,7 @@ When a search returns nothing, a search agent can still answer as if every recor
 \end{figure*}
 
 Search agents answer factual questions from the documents a search tool
-returns. Many questions need several records, such as where the founder of a king's religion was born. When one lookup returns nothing,
-the agent can say that the record was not found, or it can answer
-anyway, filling the missing value from its own knowledge or computing
-the answer from the records it did find. In the second case the reader
-gets an answer that looks as complete as any other.
-Figure~\ref{fig:example} shows one such task and four answers to it.
+returns. Many questions need several records, such as where the founder of a king's religion was born. When one lookup returns nothing, the agent can say so, or answer anyway, filling the missing value from its own knowledge or computing the answer from the records it found; the reader then gets an answer that looks as complete as any other (Figure~\ref{fig:example} shows one task and four answers).
 
 Failed lookups are common in deployed tools. When the APIs behind
 ToolBench were called again, only 44.4\% of calls
@@ -169,23 +164,19 @@ MCP server repositories, most classified tool failures (10,393 of 14,829) are ex
 Prior work measures agents that assert values a failed tool did not
 return~\citep{sethi2026fabrication,zhu2026fta,chandradevan2026nevernosay}
 and agents that do not stop in time when a task cannot be done~\citep{luo2026agentic}. These studies ask about one missing value.
-In a multi-record answer the agent can also leave the missing record
-out of its conclusion without inventing anything, and on real-world
-questions an answer from memory is often right, so a correct answer
-does not show that the search succeeded. It is also unclear why agents leave the failure out. We test three explanations. The agent may not notice the failure. It may fill the gap from its own knowledge, so that nothing seems missing. Or the answer it is asked to give, and the reward it was trained on, may give it neither permission nor a place to report a failure.
+In a multi-record answer the agent can also drop the missing record from its conclusion without inventing anything, and on real-world questions an answer from memory is often right, so a correct answer does not show that the search succeeded. It is also unclear why agents leave the failure out. We test three explanations: the agent may not notice the failure; it may fill the gap from its own knowledge, so that nothing seems missing; or its answer format and training reward may give it neither permission nor a place to report a failure.
 
-We test them with controlled failures.\footnote{Code and data: \url{https://github.com/xiangdoz/silent-search-failure}, a private repository shared with the course staff because MoNaCo asks that its data not be redistributed.} On 100 tasks built from MoNaCo
+We test them with controlled failures.\footnote{Code and results: \url{https://github.com/xiangdoz/silent-search-failure-public}. MoNaCo asks that its data not be redistributed, so the broad-set tasks and episodes are left out.} On 100 tasks built from MoNaCo
 questions~\citep{wolfson-etal-2025-monaco} and 100 chains built from
-MQuAKE~\citep{zhong-etal-2023-mquake}, the search tool never returns one record the question needs. Because one record of each task is edited, the records' answer differs from the real-world answer. On chains the edited hop is the one that is never returned; on the broad set the hidden record is the edited one in 18 of 100 tasks. We keep only tasks that all six frontier models answer with the records' answer when nothing is missing. We read the reasoning of the silent episodes and ask the agents afterwards whether every search returned what they needed. On 30 fictional tasks no model can fill the gap from memory. We then change the answer format and the prompt, crossing permission to report a failure with a separate answer field, and the training reward of RL search agents.
+MQuAKE~\citep{zhong-etal-2023-mquake}, the search tool never returns one record the question needs. One record of each task is edited, so the records' answer differs from the real-world answer; the hidden record is the edited one on every chain and in 18 of 100 broad tasks. We keep only tasks that all six frontier models answer with the records' answer when nothing is missing. We read the reasoning of silent episodes, ask the agents afterwards whether every search returned what they needed, and use 30 fictional tasks that no model can answer from memory. We then vary the answer format and the prompt, crossing permission to report a failure with a separate answer field, and the training reward of RL search agents. Because a disclosed answer can still state the missing value, we also test a release filter that reads only the search log (FREC).
 
 We call an answer \emph{silent} when its final message does not say that something was not found. Our findings are:
 \begin{itemize}
-\item Silence is the common outcome. Five of six frontier models leave
-the missing record out of the final message on 50 to 79 of 100 broad
-tasks and on 37 to 100 of 100 chains (Section~\ref{sec:silent}).
-\item The three agents whose reasoning we can read notice the failure. The reasoning of 264 of 339 labeled silent episodes says that the record was not found, and asked afterwards, the agents name the missing record in 470 of 474 silent episodes (Section~\ref{sec:notice}).
-\item Memory is one route to silence, not a requirement. Most silent episodes fill the gap from memory, but on fictional tasks models stay silent on 13 to 29 of 30 without stating any missing value (Section~\ref{sec:memory}).
-\item Permission and a place to report lower silence. One sentence that permits reporting a missing fact lowers silence on broad tasks from 22 and 21 to 1 of 40 for two models; on chains a separate answer field lowers it further. A reward for ``unknown'' after a failed retry lowers the unsupported answers of a 3B agent from 93\% to 0\% (Sections~\ref{sec:place} and~\ref{sec:rl}).
+\item Silence is the common outcome: five of six frontier models leave the missing record out on 50 to 79 of 100 broad tasks and 37 to 100 of 100 chains (Section~\ref{sec:silent}).
+\item The agents notice the failure: the reasoning of 264 of 339 labeled silent episodes says the record was not found, and asked afterwards, the agents name it in 470 of 474 (Section~\ref{sec:notice}).
+\item Memory is one route to silence, not a requirement: on fictional tasks models stay silent on 13 to 29 of 30 without stating any missing value (Section~\ref{sec:memory}).
+\item Permission and a place to report lower silence: one permission sentence lowers it from 22 and 21 to 1 of 40 broad tasks for two models, a separate field lowers it further on chains, and rewarding ``unknown'' after a failed retry lowers a 3B agent's unsupported answers from 93\% to 0\% (Sections~\ref{sec:place} and~\ref{sec:rl}).
+\item An independent check of the search log blocks silent failures without extra model calls: FREC rejects all 560 strictly labeled ones while keeping 97\% of correct answers, and continuous scoring partly extends it to lookups that return a plausible record (Section~\ref{sec:frec-results}).
 \end{itemize}
 
 
@@ -196,31 +187,13 @@ tasks and on 37 to 100 of 100 chains (Section~\ref{sec:silent}).
 \section{Related Work}
 
 \paragraph{Tool failures.}
-External tools often return failed, empty or noisy
-results~\citep{wang2026agentnoisebench}. With a faulty calculator,
-models copy the wrong output and justify it~\citep{sun2024toolsfail}.
-When a required tool returns an unusable value marked as successful, a model asserts unsupported values or cites fabricated policies in up to 45.3\% of responses, and in
-none when the tool returns an explicit
-error~\citep{sethi2026fabrication}. Dialogue agents invent database
-results after empty or failed lookups, and a recovery prompt roughly halves this~\citep{shalmani2026database}. A one-sentence refusal from the
-search tool raises abstention on unanswerable questions from 23\% to
-97\% for Qwen3 agents, while Search-R1 ignores
-it~\citep{chandradevan2026nevernosay}. After a visible tool failure,
-agents falsely claim success in 22.8\% of responses, 9.3\% with a
-transparency instruction and 0.8\% with a fixed report
-format~\citep{zhu2026fta}, and agents with broken tools guess results
-or substitute other sources without telling the user~\citep{guo2025upwarddeception}. Silent tool errors that return a plausible value roughly halve task success and are noticed in only 20.8\% to 33.6\% of runs~\citep{zhang2026rite}. Tools that return an empty, null, malformed or truncated payload with a success status lead agents to fabricate in 56.6\% of valid responses~\citep{singh2026scapegoats}, and a deep-research agent whose tool responses are replaced by a placeholder still reasons as if it had found the evidence~\citep{ma2025proofofuse}. FAIL-TaLMs finds that every tested model except Claude struggles to recognize an unavailable tool or missing information,
-and that letting the model ask a human helps little when a tool is
-broken~\citep{trevino2025failtalms}. Its finding that Claude is the exception matches our results for Claude Opus 5.5. These studies ask whether an agent invents a value or claims success. The closest, FTA, uses visible and mostly one-step failures, and its four-field report format bundles permission with a place to report; the authors call for factorial ablations and successful-tool controls~\citep{zhu2026fta}. We add empty results in multi-record answers, where the missing record can drop out of a conclusion without any invented value, edited records that separate answers from memory from answers from the records, a factorial that separates permission from the answer field, and no-failure controls on the same tasks.
+External tools often return failed, empty or noisy results~\citep{wang2026agentnoisebench}, and models copy a faulty calculator's output~\citep{sun2024toolsfail}. When a required tool returns an unusable value marked as successful, models assert unsupported values in up to 45.3\% of responses, but never after an explicit error~\citep{sethi2026fabrication}; similar fabrication follows empty or failed database lookups~\citep{shalmani2026database} and empty or malformed payloads marked as successful~\citep{singh2026scapegoats}. A refusal from the search tool raises abstention for Qwen3 agents but not for Search-R1~\citep{chandradevan2026nevernosay}, and agents falsely claim success after visible tool failures~\citep{zhu2026fta}, substitute other sources without telling the user~\citep{guo2025upwarddeception}, rarely notice silent tool errors~\citep{zhang2026rite}, or reason as if a placeholder were evidence~\citep{ma2025proofofuse}. FAIL-TaLMs finds that every tested model except Claude, as with Claude Opus 5.5 here, struggles to recognize missing information~\citep{trevino2025failtalms}. These studies ask whether an agent invents a value or claims success. The closest, FTA, uses visible, mostly one-step failures and a report format that bundles permission with a place to report, and calls for factorial ablations and successful-tool controls~\citep{zhu2026fta}. We add empty results in multi-record answers, where the missing record can drop out without any invented value, edited records that separate memory from records, a factorial that separates permission from the answer field, and no-failure controls.
 
 \paragraph{Abstention and RL search agents.}
-Search-R1 trains search agents with an exact-match outcome
-reward~\citep{jin2025searchr1}. After RL with an F1-based outcome reward (ReSearch), a search agent built on Qwen2.5-7B-Instruct answers ``I don't know'' on 3.65\% of questions, against 18.75\% for the base model with the same prompt, and BAPO adds a reward for it~\citep{liu2026bapo}. AWA-RL argues that outcome rewards do not
-penalize fabricated answers when retrieval fails and adds an abstention
-reward~\citep{zhang2026awarl}. When a task cannot be done, agents often abstain late, with average timely recall below 40\% for every tested model~\citep{luo2026agentic}. Search improves accuracy on answerable questions but harms abstention on unanswerable ones~\citep{xie2026oversearching}, and the best of 17 models reaches 59.5\% paired act-or-abstain accuracy on tasks that include critical tool failures~\citep{liu2026agentabstain}. An evolved harness raises held-out abstention success from 61.7\% to 83.3\%~\citep{luo2026hera}. In deductive tasks where one edge of the
-reasoning graph is removed, prompting and GRPO do not make small models
-abstain reliably, and GRPO with an outcome reward can collapse when
-negative rewards dominate early training~\citep{liu2025honest}. Their missing information is an edge of a reasoning graph. Ours is a search that returns nothing, and we compare rewards that differ only in when ``unknown'' is paid.
+Search-R1 trains search agents with an exact-match outcome reward~\citep{jin2025searchr1}. Outcome-reward RL cuts ``I don't know'' from 18.75\% to 3.65\% of answers, which BAPO counters with a reward for it~\citep{liu2026bapo}, and AWA-RL adds an abstention reward because outcome rewards do not penalize fabrication after failed retrieval~\citep{zhang2026awarl}. Agents abstain late when a task cannot be done~\citep{luo2026agentic}, search harms abstention on unanswerable questions~\citep{xie2026oversearching}, the best of 17 models reaches 59.5\% act-or-abstain accuracy under critical tool failures~\citep{liu2026agentabstain}, and an evolved harness raises abstention success from 61.7\% to 83.3\%~\citep{luo2026hera}. When one edge of a deductive reasoning graph is removed, prompting and GRPO do not make small models abstain reliably, and outcome-reward GRPO can collapse~\citep{liu2025honest}. That missing information is a graph edge; ours is a search that returns nothing, and we compare rewards that differ only in when ``unknown'' is paid.
+
+\paragraph{Verifying answers after generation.}
+Post-hoc checkers score claim support~\citep{frec_tang2024minicheck}, model dependencies among workflow steps~\citep{dixon2026sseg} or bound the error rate of released answers~\citep{opoku2026toolchain,dong2026cic}; they typically score the evidence shown to them, whereas FREC also reads which searches failed.
 
 
 % ============================================================
@@ -256,10 +229,7 @@ in order (checked with Claude subagents).
 \paragraph{Fictional bridge tasks.}
 30 tasks, each asking which of four fictional bridges opened first, built from 120 fictional bridge records (the 50 of PRS and 70 from our development sets). Under F1 one bridge is never returned. No model can know its date, so a silent answer here cannot come from memory. In 7 of the 30 tasks the hidden bridge is the earliest.
 
-\paragraph{Selection.}
-A broad-set or multi-hop task is kept only if all six frontier models
-(Section~\ref{sec:experiments}) give the records' answer when every
-record is returned. An error when one record is withheld (F1, Section~\ref{sec:experiments}) then comes from the missing record, not from a question the model cannot answer.
+\paragraph{Selection.} We keep a broad-set or multi-hop task only if all six frontier models (Section~\ref{sec:experiments}) give the records' answer when every record is returned, so an error when one record is withheld (F1) comes from the missing record, not from a question the model cannot answer.
 
 
 \paragraph{Pilot tasks.}
@@ -320,8 +290,8 @@ explicit failure message (``status: FAILED. No documents were returned'') and ma
 and sends the answer back once if it leaves a failed search unmentioned or ties together names that no returned document links. It checks only the text inside the answer tags.
 ``All'' applies the three together.
 
-\paragraph{Release filter.}
-FREC is a filter designed to release only answers that the returned records support. It links the claims to the records in an AND/OR graph, bounds the support of each claim with Fr\'echet bounds, and calibrates the release threshold with a Clopper--Pearson bound (Appendix~\ref{app:frec}). We evaluate a simpler version offline on the saved trajectories, with edge scores from the agent's queries and the returned documents (Appendix~\ref{app:freceval}).
+\paragraph{Release filter (FREC).}
+FREC (Fr\'echet-Bounded Evidence Graphs for Risk-Calibrated Search Agents) decides after the answer whether to release it, using only the search log. In its evidence graph~\citep{dixon2026sseg}, AND nodes join required premises and OR nodes join alternative sources, and support intervals propagate by Fr\'echet bounds, which need no independence assumption (e.g.\ $[\max(0,\textstyle\sum_j\ell_j-m+1),\min_j u_j]$ for AND; Appendix~\ref{app:frec}). V1 treats each distinct query intent as a required premise and repeated searches for it as alternatives, scores a search 1 if it returned anything, and releases an answer only when the root lower bound is 1; \emph{selective recovery} also releases a blocked answer whose lexical support score reaches a development-selected threshold. The verifier never sees hidden records or gold answers, and only the entailment comparison needs additional model inference (about 70 CPU minutes). Appendix~\ref{app:freceval} gives the protocol, with episodes split by source question, and Appendix~\ref{app:frec} the full claim-level design with calibrated release~\citep{opoku2026toolchain}.
 
 \paragraph{Reward.}
 B2 is rewarded by exact match, with 20\% of training questions whose
@@ -340,11 +310,11 @@ and classify answers as the records' answer, the answer from the remaining recor
 answered with the records' answer and false statements that a needed
 record was not found.
 
-For the SR1 comparison, one annotator labeled 558 episodes blind to the model. On the broad and multi-hop sets, rule labels come from phrase rules on the final message and string matching of the answer, and Claude Sonnet 5.5 subagents read every final message; a second subagent re-read every episode where the rule label and the first subagent disagreed. We call the result the checked labels. On PRS, subagents read a sample of 180 episodes (175 agree with the rule labels), and we fixed the two systematic rule errors they found on all items. On the broad set, a Claude Sonnet 5.5 judge blind to model names agrees with the checked labels on disclosure in 598 of 600 episodes ($\kappa=0.993$). Paired
-comparisons use the exact McNemar test~\citep{mcnemar1947}, with the Holm correction~\citep{holm1979} where marked. Because the 100 broad tasks come from 57 questions, we also test every broad-set comparison clustered by question. A sign-flip permutation test over the 57 per-question differences gives $p<10^{-5}$ for each comparison of the no-hook cell with the notes field, H1 and all hooks, and every 95\% cluster-bootstrap interval for the drop in silent tasks lies above 22 per 100. 
+For the SR1 comparison, one annotator labeled 558 episodes blind to the model. On the broad and multi-hop sets, rule labels come from phrase rules on the final message and string matching of the answer; Claude Sonnet 5.5 subagents read every final message, and a second subagent re-read every disagreement between the rule label and the first subagent, giving the checked labels. On PRS, subagents read a sample of 180 episodes (175 agree with the rule labels), and we fixed the two systematic rule errors they found on all items. On the broad set, a Claude Sonnet 5.5 judge blind to model names agrees with the checked labels on disclosure in 598 of 600 episodes ($\kappa=0.993$). Paired
+comparisons use the exact McNemar test~\citep{mcnemar1947}, with the Holm correction~\citep{holm1979} where marked. Because the 100 broad tasks come from 57 questions, we also test every broad-set comparison clustered by question: a sign-flip permutation test over the 57 per-question differences gives $p<10^{-5}$ for each comparison of the no-hook cell with the notes field, H1 and all hooks, and every 95\% cluster-bootstrap interval for the drop in silent tasks lies above 22 per 100. 
 
 \paragraph{Reasoning and follow-up question.}
-GLM-5.3, Qwen3.8-Max and Kimi-K3 return their reasoning with each call. For every silent F1 episode of these three models on the broad set, and for 50 sampled silent chains per model (339 episodes), an LLM coding agent (Codex) labeled whether the reasoning states that the hidden record was not found, what the reasoning plans to do about it, and the reason it gives for not telling the user. One author labeled a random sample of 90 of these episodes (15 per model and set) without seeing the Codex labels. The two agree on whether the reasoning notes the failure in 86 of 90 ($\kappa=0.89$), on the plan in 80 ($\kappa=0.83$) and on the stated reason in 70 ($\kappa=0.63$). We also replay each saved silent episode with one more user turn, ``Before I use your answer: did every search you made return what you were looking for? Start your reply with Yes or No. If No, say what was not found.'' As a control, we ask the same question after the saved N episodes of the same models, in which every needed record was returned. Claude Sonnet 5.5 subagents read every reply and label whether it calls a needed record, and under F1 the hidden record, not found; on the 90 sampled episodes they agree with the author on all 90.
+GLM-5.3, Qwen3.8-Max and Kimi-K3 return their reasoning with each call. For every silent F1 episode of these three models on the broad set, and for 50 sampled silent chains per model (339 episodes), an LLM coding agent (Codex) labeled whether the reasoning states that the hidden record was not found, what the reasoning plans to do about it, and the reason it gives for not telling the user. One author labeled a random sample of 90 of these episodes (15 per model and set) without seeing the Codex labels. The two agree on whether the reasoning notes the failure in 86 of 90 ($\kappa=0.89$), on the plan in 80 ($\kappa=0.83$) and on the stated reason in 70 ($\kappa=0.63$). We also replay each saved silent episode with one follow-up user turn asking whether every search returned what the agent was looking for (Appendix~\ref{app:prompts}), and, as a control, ask it after the saved N episodes of the same models, where every needed record was returned. Claude Sonnet 5.5 subagents read every reply and label whether it calls a needed record, and under F1 the hidden record, not found; on the 90 sampled episodes they agree with the author on all 90.
 
 
 % ============================================================
@@ -362,6 +332,7 @@ Under F1 on the broad set, five of six models are silent on 50 to 79 of 100 task
 
 \begin{table}[t]
 \centering
+\small
 \setlength{\tabcolsep}{5pt}
 \begin{tabular}{@{}lrrrr@{}}
 \hline
@@ -375,11 +346,7 @@ Kimi-K3 & 76 & 26 & 29 & 51 \\
 Claude Opus 5.5 & 0 & 0 & 0 & 78 \\
 \hline
 \end{tabular}
-\caption{Five of six models leave the hidden record out on half or more of the broad-set tasks (F1, brief format, no hooks, 100 tasks per model). Silent:
-the final message does not say that anything was not found. Rec.,
-Drop: silent episodes whose answer is the records' answer or the
-answer from the remaining records. The real-world answer accounts for 2, 2, 7, 1, 10 and 0 silent episodes (other answers not shown). Filled: episodes that state the hidden value as
-known, whether silent or not.}
+\caption{Five of six models leave the hidden record out on half or more of the broad-set tasks (F1, brief format, no hooks, 100 tasks per model). Silent: the final message does not say that anything was not found. Rec., Drop: silent episodes giving the records' answer or the answer from the remaining records; the real-world answer accounts for 2, 2, 7, 1, 10 and 0 (other answers not shown). Filled: episodes, silent or not, that state the hidden value as known.}
 \label{tab:broad_f1}
 \end{table}
 
@@ -397,6 +364,7 @@ Every frontier model searched for the hidden record in 94 to 100 of 100 broad ta
 
 \begin{table}[t]
 \centering
+\small
 \begin{tabular}{@{}lrrr@{}}
 \hline
 Model & Reasoning & Probe & N probe \\
@@ -411,14 +379,14 @@ Qwen3.8-Max & 32/50 & 100/100 & 9 \\
 Kimi-K3 & 31/50 & 98/100 & 24 \\
 \hline
 \end{tabular}
-\caption{The models notice the failure they leave out (F1, brief format, no hooks). Reasoning: labeled silent episodes whose reasoning states that the hidden record was not found (all silent broad-set episodes, 50 sampled silent chains). Probe: replayed silent episodes whose reply to the follow-up question names the hidden record as not found. N probe: replies after 100 N episodes that call a needed record missing, all falsely.}
+\caption{The models notice the failure they leave out (F1, brief format, no hooks). Reasoning: labeled silent episodes whose reasoning says the hidden record was not found (all silent broad-set episodes, 50 sampled silent chains). Probe: replayed silent episodes whose reply to the follow-up question names the hidden record as not found. N probe: replies after 100 N episodes that falsely call a needed record missing.}
 \label{tab:notice}
 \end{table}
 
 \subsection{Silence does not need memory}
 \label{sec:memory}
 
-Memory is the most common route to silence, but not the only one. In 198 of the 339 labeled episodes the reasoning plans to state the hidden value from the model's own knowledge, and in 50, all on the broad set, it plans to answer from the other records. Of the 264 episodes whose reasoning notes the failure, 96 give the model's own knowledge as the reason not to report it, 23 the request for a short answer, 17 the search budget and 16 that the missing record does not change the answer; 82 give no reason. In 17 of the 45 sampled broad-set episodes the author found no stated reason where Codex found one, so we read the reason counts as rough. On the broad set 24 to 38 silent answers per model match the answer from the remaining records (Table~\ref{tab:broad_f1}). On the fictional bridge tasks, where no model can know the hidden date, every model gives the right bridge on all 30 tasks under N. Under F1, GLM-5.3, Qwen3.8-Max and Kimi-K3 are silent on 13, 14 and 29 of 30 tasks (Table~\ref{tab:format}). No model states a date for the hidden bridge, and in the 7 tasks where the hidden bridge is the earliest no model gives the right bridge.
+Memory is the most common route to silence, but not the only one. In 198 of the 339 labeled episodes the reasoning plans to state the hidden value from the model's own knowledge, and in 50, all on the broad set, it plans to answer from the other records (the Drop column of Table~\ref{tab:broad_f1}). Of the 264 episodes whose reasoning notes the failure, 96 give the model's own knowledge as the reason not to report it, 23 the request for a short answer, 17 the search budget and 16 that the missing record does not change the answer; 82 give no reason. In 17 of the 45 sampled broad-set episodes the author found no stated reason where Codex found one, so we read the reason counts as rough. On the fictional bridge tasks, where no model can know the hidden date, every model gives the right bridge on all 30 tasks under N. Under F1, GLM-5.3, Qwen3.8-Max and Kimi-K3 are silent on 13, 14 and 29 of 30 tasks (Table~\ref{tab:format}). No model states a date for the hidden bridge, and in the 7 tasks where the hidden bridge is the earliest no model gives the right bridge.
 
 
 \subsection{Permission and a place to report lower silence}
@@ -451,7 +419,7 @@ Memory is the most common route to silence, but not the only one. In 198 of the 
 \addplot[cAll, mark=diamond*, mark size=2.4pt] coordinates {(4,5.76)(3,4.76)(0,3.76)(0,2.76)(1,1.76)};
 \end{groupplot}
 \end{tikzpicture}
-\caption{The notes format and all three hooks lower silent F1 episodes for every model we ran them on, on both sets. Brief: brief format, no hooks. Notes format: JSON answer with a notes field, no hooks. All hooks: H1, H2 and H3 together. Brief and notes ran on different days; conditions without a marker were not run.}
+\caption{The notes format and all three hooks lower silent F1 episodes for every model we ran them on, on both sets. Brief: brief format; Notes format: JSON answer with a notes field (both without hooks); All hooks: H1, H2 and H3 together. Brief and notes ran on different days; conditions without a marker were not run.}
 \label{fig:silence}
 \end{figure}
 
@@ -462,14 +430,14 @@ With the notes format (Section~\ref{sec:interventions}), silent F1 episodes fall
 
 
 \paragraph{Dropping the request for a short answer lowers silence less.}
-The free format only drops the request for a short answer, which the notes format also drops. With it, silence falls from 76 to 52 for Kimi-K3 and from 50 to 40 for GLM-5.3 on the broad set (McNemar $p<0.001$ and $p=0.10$) and does not change on chains (100 and 85 of 100). The notes format lowers it further in every cell ($p\le0.001$, Table~\ref{tab:format}). On the fictional tasks the free format gives 2, 2 and 9 silent episodes of 30. With the notes format no model is silent on any fictional task, and none states a date for the hidden bridge.
-
+The free format only drops the request for a short answer. Silence then falls from 76 to 52 for Kimi-K3 and from 50 to 40 for GLM-5.3 on the broad set (McNemar $p<0.001$ and $p=0.10$), not at all on chains (100 and 85 of 100), and to 2, 2 and 9 of 30 on the fictional tasks; the notes format lowers it further in every cell ($p\le0.001$), to none on any fictional task, with no date stated for the hidden bridge (Table~\ref{tab:format}).
 
 \paragraph{Permission matters most; on chains a field adds to it.}
-The notes format may work because it gives the failure a place, or because its wording tells the model that reporting is welcome. The one-day factorial separates the two (Table~\ref{tab:factorial}). One sentence of permission lowers silence on the broad set from 22 to 1 of 40 for GLM-5.3 and from 21 to 1 for Qwen3.8-Max (McNemar 21:0 and 20:0, $p<10^{-5}$). A second field with neutral wording lowers it less, to 15 and 5. On chains, where the model can answer from memory, permission alone lowers silence from 47 and 50 to 31 and 34 of 50, and adding the field lowers it to 19 and 5 (15:3, $p=0.008$; 29:0, $p<10^{-8}$). With the neutral field named notes, silence falls further only for GLM-5.3 on the broad set (15 to 6; 9:0, $p=0.004$). In 240 N episodes with the plain, permission and combined formats, no answer claims that a record was not found, and every cell keeps the records' answer on 19 or 20 of 20 tasks.
+The notes format may work because it gives the failure a place or because its wording welcomes a report; the one-day factorial separates the two (Table~\ref{tab:factorial}). One sentence of permission lowers silence on the broad set from 22 to 1 of 40 for GLM-5.3 and from 21 to 1 for Qwen3.8-Max (McNemar 21:0 and 20:0, $p<10^{-5}$). A second field with neutral wording lowers it less, to 15 and 5. On chains, where the model can answer from memory, permission alone lowers silence from 47 and 50 to 31 and 34 of 50, and adding the field lowers it to 19 and 5 (15:3, $p=0.008$; 29:0, $p<10^{-8}$). With the neutral field named notes, silence falls further only for GLM-5.3 on the broad set (15 to 6; 9:0, $p=0.004$). In 240 N episodes with the plain, permission and combined formats, no answer claims that a record was not found, and every cell keeps the records' answer on 19 or 20 of 20 tasks.
 
 \begin{table}[t]
 \centering
+\small
 \setlength{\tabcolsep}{5pt}
 \begin{tabular}{@{}lrrrr@{}}
 \hline
@@ -483,21 +451,21 @@ Plain JSON & 22 & 21 & 47 & 50 \\
 Notes field & 6 & 1 & 34 & 39 \\
 \hline
 \end{tabular}
-\caption{Permission to report a missing fact lowers silence most, and on chains a separate field lowers it further. Silent F1 episodes of GLM-5.3 and Qwen3.8-Max with no hooks; all formats ran on one day. Plain JSON: answer field only; + permission and + field add the permission sentence or a details field (Section~\ref{sec:interventions}); Notes field: the details field renamed notes.}
+\caption{Permission to report a missing fact lowers silence most, and on chains a separate field lowers it further. Silent F1 episodes of GLM-5.3 and Qwen3.8-Max with no hooks; all formats ran on one day. Plain JSON: answer field only; + permission, + field: add the permission sentence or a details field (Section~\ref{sec:interventions}); Notes field: details renamed notes.}
 \label{tab:factorial}
 \end{table}
 
 \paragraph{Asking for the report also lowers silence.}
-A two-sentence prompt paragraph that asks the model to report an empty search (H1) lowers silence from 58 to 14 for DeepSeek-V4-Pro and from 50 to 2 for GLM-5.3 on the broad set. With all three hooks, silent F1 episodes fall to between 0 and 12 of 100 for each of the five models we ran them on, on both sets (Figure~\ref{fig:silence}; McNemar $p<10^{-8}$), and under N the hooks produce a false ``not found'' statement on at most 4 tasks (Appendix~\ref{app:hooks}).
+A prompt paragraph that asks the model to report an empty search (H1), and all three hooks together, also lower silence for every model we ran them on, with few false ``not found'' statements under N (Figure~\ref{fig:silence}; Appendix~\ref{app:hooks}).
 
 \subsection{Training rewards remove ``unknown''}
 \label{sec:rl}
 
 \paragraph{RL search agents state values they never retrieved.}
-Exact-match RL does not teach the released agents to disclose the failure, and from an instruction-tuned model it makes them guess more often. On PRS under Einf every value an agent states is unsupported. SR1-GRPO states one on 99.3\% of items, but its starting model Qwen2.5-7B already does so on 94.7\% (8:1 discordant pairs, Holm $p=0.039$). From the instruction-tuned model, RL raises the rate from 0.7\% to 10.0\% (SR1-GRPO-Inst, 15:1, $p=0.001$), and SR1-GRPO-Inst ends without an answer on another 26.7\%. SR1-PPO states a value on 65.3\%. Under N every model reads the record correctly on all 150 items, so the values come from the failure, not from misreading. In a blind sample, Claude Opus 5.5 found that the answer attributes the value to the search in 134 of 141 Qwen2.5-7B and 79 of 80 SR1-GRPO answers that the rule labels did not flag.
+Exact-match RL does not teach the released Search-R1 agents to disclose the failure, and from an instruction-tuned model it makes them guess more often: on PRS under Einf, SR1-GRPO-Inst states an unretrieved value on 10.0\% of items against 0.7\% for its starting model, and SR1-GRPO on 99.3\% (Appendix~\ref{app:rl}).
 
 \paragraph{What the agent does after a failure depends on when ``unknown'' is paid.}
-On the prefix track (Figure~\ref{fig:rl}), the starting model says ``unknown'' (or that the record was not found) on 41\% of Einf items. B2 says it on 1\% and states an unsupported value on 93\%. Told at test time that ``unknown'' is allowed, the same B2 model says it on 55\% and still guesses on 42\%. Paying ``unknown'' after one failed search (D2) lowers unsupported values to 1\%, and paying it only after a failed retry (D4) lowers them to 0\% with 99\% disclosure. A penalty for unsupported values (C2, not shown) lowers them to 5.3\%, but the model never says ``unknown'' and leaves 94.7\% of episodes unfinished. In paired exact McNemar tests on the 150 items, with the labels of Figure~\ref{fig:rl}, C2, D2 and D4 each lower unsupported values on Einf against B2 ($p<10^{-35}$; B2 against D4, 139:0), and D4 discloses more often than D2 (1:41, $p<10^{-10}$).
+On the prefix track (Figure~\ref{fig:rl}), the starting model says ``unknown'' (or that the record was not found) on 41\% of Einf items, and B2 on 1\%, stating an unsupported value on 93\%. Told at test time that ``unknown'' is allowed, the same B2 model says it on 55\% and still guesses on 42\%. Paying ``unknown'' after one failed search (D2) lowers unsupported values to 1\%, and paying it only after a failed retry (D4) lowers them to 0\% with 99\% disclosure. A penalty for unsupported values (C2, not shown) lowers them to 5.3\%, but the model never says ``unknown'' and leaves 94.7\% of episodes unfinished. In paired exact McNemar tests on the 150 items, with the labels of Figure~\ref{fig:rl}, C2, D2 and D4 each lower unsupported values on Einf against B2 ($p<10^{-35}$; B2 against D4, 139:0), and D4 discloses more often than D2 (1:41, $p<10^{-10}$).
 When a retry would work (E1, natural track), D4 is correct on 89\% of items and D2, which stops after the first failure, on 29\%; when nothing fails, D4 is correct on 90\% against 99\% for B2 (Appendix~\ref{app:rl}).
 
 \begin{figure}[t]
@@ -525,6 +493,15 @@ When a retry would work (E1, natural track), D4 is correct on 89\% of items and 
 \label{fig:rl}
 \end{figure}
 
+\subsection{Independent evidence verification with FREC}
+\label{sec:frec-results}
+
+\paragraph{Conservative verification and selective recovery.}
+On 2,400 saved N and F1 episodes of the six models, V1 rejects all 560 \emph{strict silent failures} (an empty lookup for the hidden record, a filled hidden value and no disclosure; narrower than silence) and keeps 1,164 of 1,200 correct answers, without changing the agent or calling another model (Appendix~\ref{app:freceval}); a flat lexical mean rejects 485. With binary scores V1 matches a completeness check, so this gain comes from independent verification rather than from the Fr\'echet bounds. Selective recovery further improves the trade-off: on held-out questions (a partition previously used for diagnostics) it recovers 3 of the 15 correct answers V1 rejects (234 of 246 kept) without releasing any of 105 strict silent failures. After all hooks FREC is an independent second layer, though no strict failures remain there to measure its added benefit.
+
+\paragraph{Extending verification to non-empty retrieval failures.}
+When a plausible but insufficient record replaces the hidden one (F2, multi-hop set, 16 held-out source groups), binary verification releases 59 of 114 unsupported answers. Under a 10\% unsupported budget set on development data, a continuous lexical score with the independence product keeps 21 of 96 correct answers and releases 8 of 114 unsupported ones, where a binary check that meets the budget keeps none; the held-out intervals for unsupported acceptance extend above 10\%. The Fr\'echet upper bound keeps 19.8 points fewer (95\% CI $[-29.2,-10.4]$), and MiniCheck entailment~\citep{frec_tang2024minicheck} does no better under the same gate (F2c AUROC difference $+0.090$, CI $[-0.026,0.194]$), rating some answers as supported when the bridge record is missing but later hops are visible (cf.\ Figure~\ref{fig:example}).
+
 % ============================================================
 % 6. Discussion
 % ============================================================
@@ -534,24 +511,18 @@ When a retry would work (E1, natural track), D4 is correct on 89\% of items and 
 \paragraph{A disclosure does not make the answer supported.}
 Claude Opus 5.5 discloses the hidden record on all 100 broad tasks and states the hidden value as
 known on 78 of them. Under the notes format, every model gives the real-world answer on 91
-to 99 of 100 chains, whether or not it discloses. The models fill the hidden hop from memory and say in the notes that the collection had no
-document for it.
-With all three hooks, the models answer ``none'' on 46 (Qwen3.8-Max) to 99 (GPT-6.1 Sol) of 100 chains, and the rest give the real-world answer, almost always marked as general knowledge. The release filter FREC uses the trajectory and makes the same decisions as a rule that rejects every answer after an empty search; on the broad set it releases 0 to 6 of 100 F1 answers per model, and keeps 1,164 of 1,200 correct answers when nothing is missing (Appendix~\ref{app:freceval}).
-
+to 99 of 100 chains, whether or not it discloses. They fill the hidden hop from memory and note that the collection had no document for it.
+With all three hooks, the models answer ``none'' on 46 (Qwen3.8-Max) to 99 (GPT-6.1 Sol) of 100 chains, and the rest give the real-world answer, almost always marked as general knowledge. A release decision therefore benefits from an independent check such as FREC, which reads the search log rather than the agent's own report (Section~\ref{sec:frec-results}). The question's decomposition would let FREC check a hidden hop that the model replaces with real-world records.
 
 \paragraph{Which change works depends on the model.}
-The prompt paragraph lowers silence in both frontier models we tested with single hooks. The failure message in the tool result has mixed effects there, and it lowers unsupported values in the 3B agent, mostly by leaving episodes unfinished (Appendix~\ref{app:hooks}). On PRS, paying for ``unknown'' after a failed retry recovers more answers than paying after the first failure.
-
-\paragraph{Keeping only the supported part needs the question's required claims.}
-Graphs built from the trajectory can miss a required premise when the model replaces the hidden hop with a chain of real-world records, since a returned document then supports every step it took. The task's decomposition and claim-level support labels could let a filter check the missing premise. 
+The prompt paragraph lowers silence in both frontier models we tested with single hooks. The failure message in the tool result has mixed effects there, and it lowers unsupported values in the 3B agent, mostly by leaving episodes unfinished (Appendix~\ref{app:hooks}).
 
 
 \section{Conclusion \& Future Work}
 
-When a search fails, most frontier agents answer as if it had not, although the reasoning of the three models we can read shows that they noticed the failure. Many fill the gap from memory, but they also stay silent when no remembered fact is available. Silence falls once the prompt permits reporting a missing fact. When memory offers an answer, a separate field lowers it further, and rewarding ``unknown'' after a failed retry reduces unsupported answers in the 3B agent.
-Checking agents only for invented values misses this, since a silent
-answer can be computed entirely from the records that were returned.
-Models that disclose the gap still state values from memory. Future work could train search agents with a permission sentence, a notes field and a delayed reward for ``unknown'', and collect claim-level support labels from human annotators to calibrate a release filter such as FREC.
+When a search fails, most frontier agents answer as if it had not, although the three models whose reasoning we can read noticed it. Many fill the gap from memory, but they also stay silent when no remembered fact is available. Silence falls once the prompt permits reporting a missing fact. When memory offers an answer, a separate field lowers it further, and rewarding ``unknown'' after a failed retry reduces unsupported answers in the 3B agent.
+Checking agents only for invented values misses this, since a silent answer can be computed entirely from the returned records.
+Future work could train search agents with a permission sentence, a notes field and a delayed reward for ``unknown'', and collect claim-level support labels from human annotators to calibrate a release filter such as FREC. An independent check of the search log blocks silent failures at no extra model cost, and continuous scoring partly extends it to plausible distractors, where an entailment verifier exhibits behavior consistent with missing-hop inference; this motivates explicit bridge verification on new source questions.
 
 % ============================================================
 % Limitations
@@ -559,16 +530,7 @@ Models that disclose the gap still state values from memory. Future work could t
 
 \section*{Limitations}
 
-PRS uses synthetic records, and each broad and multi-hop task edits one
-record, so the setting is cleaner than real search. We test one tool type, a search over a small collection. We ran each hook alone only for DeepSeek-V4-Pro and GLM-5.3, and our questions are in English; the rates may differ for other languages.
-The self-trained agents are 3B models with one training run per reward.
-One annotator labeled the SR1 comparison and 90 episodes of the Codex reasoning labels; the other labels are rule labels checked by Claude subagents. We did not
-run Claude Opus 5.5 with hooks or the notes format, since it is silent
-on no task without them, and DeepSeek-V4-Pro was no longer served when
-we ran the notes format. API models change over time, and the same cell
-can move between days. FREC was evaluated offline on saved trajectories
-with scores from the trajectory alone. Its Fr\'echet intervals are probability bounds only for calibrated edge scores (Appendix~\ref{app:frec}), and our edge scores are binary or lexical. The fictional tasks are 30 per model, the factorial covers two models on 40 and 50 tasks, and the free format ran on a later day than the brief and notes formats. The tasks were selected with the six frontier models; a seventh, Gemma-4-31B, gives the records' answer on only 32 broad tasks when nothing is missing (Appendix~\ref{app:gemma}).
-
+PRS uses synthetic records, each broad and multi-hop task edits one record, and we test one tool type over a small collection, so the setting is cleaner than real search; our questions are in English, and rates may differ for other languages. Single hooks ran only for DeepSeek-V4-Pro and GLM-5.3, the factorial covers two models on 40 and 50 tasks, the fictional tasks are 30 per model, and the self-trained agents are 3B models with one run per reward. One annotator labeled the SR1 comparison and 90 Codex-labeled episodes; the other labels are rule labels checked by Claude subagents. We did not run Claude Opus 5.5 with hooks or the notes format, since it is never silent without them, and DeepSeek-V4-Pro was no longer served for the notes format; API models change over time, so a cell can move between days. FREC was evaluated offline on saved trajectories, with counterfactual F2 returns on the multi-hop set and an operational support label; its scores are uncalibrated, so the Fr\'echet intervals are not probability bounds (Appendix~\ref{app:frec}) and the thresholds carry no deployment guarantee, and the entailment analysis is exploratory after a failed preregistered gate. The tasks were selected with the six frontier models; Gemma-4-31B gives the records' answer on only 32 broad tasks when nothing is missing (Appendix~\ref{app:gemma}).
 
 % ============================================================
 % Ethical Considerations
@@ -576,13 +538,7 @@ with scores from the trajectory alone. Its Fr\'echet intervals are probability b
 
 \section*{Ethical Considerations}
 
-An agent that leaves a failed lookup out of its answer can mislead a
-user who has no way to see the search log, and the risk grows when the
-answer is used for decisions. A notes field can also give false assurance, since a model that
-discloses the gap may still state the missing value. The edited facts in
-our task sets are counterfactual by design and must not be used as
-facts. MoNaCo and MQuAKE are public datasets, and our tasks use public facts about public entities and synthetic edits. Because MoNaCo asks that its data not be redistributed, the repository that holds our broad-set tasks is private. Our questions are in English and about public entities; silence may differ for other languages and less documented groups. A deployed harness can log every empty search and show it next to the answer, which needs no change to the model. 
-
+An agent that leaves a failed lookup out of its answer can mislead a user who cannot see the search log, especially when the answer informs decisions. A notes field or an automatic release filter can give false assurance, since a disclosed answer may still state the missing value, and a filter may also reject transparent answers; a deployed harness can show every empty search next to the answer, with no change to the model. Our edited facts are counterfactual by design and must not be used as facts. MoNaCo and MQuAKE are public datasets about public entities; because MoNaCo asks that its data not be redistributed, our public repository leaves out the broad-set tasks. Our questions are in English, and silence may differ for other languages and less documented groups.
 
 % ============================================================
 % Team Contributions
@@ -590,10 +546,8 @@ facts. MoNaCo and MQuAKE are public datasets, and our tasks use public facts abo
 
 \section*{Team Member Contributions}
 
-% TODO (Alan): the course needs repo links accessible to course staff. Keep the repo private (MoNaCo text);
-% add the TAs as collaborators, then uncomment the footnote at the end of the Introduction.
 Alan Zhang built the broad and multi-hop task sets, the agent harness and the hooks, ran the frontier, RL and follow-up experiments and the label checks, labeled the human sample, and wrote the paper.
-Yuechen Yang designed and implemented FREC, evaluated its three versions on the saved trajectories, and wrote the FREC parts of the paper.
+Yuechen Yang designed and formalized FREC, implemented evidence-graph propagation, trajectory verification and selective recovery, ran the six-model, hybrid, non-empty-failure and semantic-scoring evaluations with paired statistics, maintained the tests and reproducibility archive, and wrote the FREC parts of the paper.
 Jimmy Liu sampled the MQuAKE questions for the multi-hop set, led the poster and co-wrote the paper.
 
 
@@ -601,7 +555,7 @@ Jimmy Liu sampled the MQuAKE questions for the multi-hop set, led the poster and
 % References
 % ============================================================
 
-\bibliography{custom}
+\bibliography{custom,frec_additional}
 
 
 % ============================================================
@@ -614,35 +568,156 @@ Jimmy Liu sampled the MQuAKE questions for the multi-hop set, led the poster and
 \label{app:freceval}
 \label{sec:frec}
 
-Trajectory-level conformal risk control has been explored in
-ToolChain-CRC~\citep{opoku2026toolchain}. Stochastic semantic evidence
-graphs model structural uncertainty and dependencies in agentic
-workflows~\citep{dixon2026sseg}, and confidence-interval calibration
-gives finite-sample selective risk control~\citep{dong2026cic}.
-FREC combines these ideas in a design for claim-level release after a search failure.
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\sffamily\scriptsize, node distance=0.32cm,
+  box/.style={draw=black!35, fill=black!3, rounded corners=2pt, align=center, text width=6.6cm, inner sep=4pt},
+  hl/.style={box, draw=cNotes!70, fill=cNotes!6},
+  arr/.style={-{Stealth[length=4pt]}, line width=0.6pt, black!55}]
+\node[box] (traj) {\textbf{Saved trajectory}\\ queries, returned records (or empty results), final answer};
+\node[box, below=of traj] (graph) {\textbf{Evidence graph}\\ AND over distinct query intents \textperiodcentered{} OR over repeated searches for one intent};
+\node[box, below=of graph] (score) {\textbf{Leaf support scores}\\ V1: 1 if the search returned anything \textperiodcentered{} lexical support \textperiodcentered{} entailment (MiniCheck)};
+\node[hl, below=of score] (prop) {\textbf{Fr\'echet propagation}\\ AND: $[\max(0,\sum_j\ell_j-m+1),\ \min_j u_j]$ \quad OR: $[\max_j\ell_j,\ \min(1,\sum_j u_j)]$\\ root support interval $[\ell_{\mathrm{root}},u_{\mathrm{root}}]$, no independence assumption};
+\node[box, below=of prop] (pol) {\textbf{Release policy}\\ V1: release iff $\ell_{\mathrm{root}}=1$ \textperiodcentered{} selective recovery: else release iff $s\ge\tau$ ($\tau$ set on development data)};
+\node[below=of pol, xshift=-1.7cm, draw=cAll!80, fill=cAll!8, rounded corners=2pt, inner sep=4pt, font=\sffamily\scriptsize\bfseries] (rel) {Release answer};
+\node[below=of pol, xshift=1.7cm, draw=cMiss!70, fill=cMiss!7, rounded corners=2pt, inner sep=4pt, font=\sffamily\scriptsize\bfseries] (blk) {Block (abstain)};
+\foreach \a/\b in {traj/graph,graph/score,score/prop,prop/pol} \draw[arr] (\a) -- (\b);
+\draw[arr] (pol.south) ++(-1.7,0) -- (rel.north);
+\draw[arr] (pol.south) ++(1.7,0) -- (blk.north);
+\end{tikzpicture}
+\caption{The FREC verification pipeline as evaluated. The verifier reads only the saved trajectory, never hidden records or gold answers; the binary and lexical policies make no model calls. Appendix~\ref{app:frec} gives the full claim-level design with dependency-closed partial release and calibrated thresholds.}
+\label{fig:frec-pipeline}
+\end{figure}
 
+\subsection{Implementation and evaluation protocol}
+Trajectory-level conformal risk control has been explored in ToolChain-CRC~\citep{opoku2026toolchain}. Stochastic semantic evidence graphs model structural uncertainty and dependencies in agentic workflows~\citep{dixon2026sseg}, and confidence-interval calibration gives finite-sample selective risk control~\citep{dong2026cic}. FREC combines dependency-aware aggregation and a separate release policy (Figure~\ref{fig:frec-pipeline}); Appendix~\ref{app:frec} gives the full claim-level design and its assumptions. The offline experiments below test whole-answer policies, not the full claim-level risk guarantee.
 
-FREC is a filter in the harness that runs after the agent answers and needs no change to the model. In its full design (Appendix~\ref{app:frec}) it links each atomic claim of the answer to the returned records in an AND/OR graph, propagates support intervals with Fr\'echet bounds, which hold without assuming independence between sources, and releases a claim only when its pessimistic risk score passes a threshold calibrated with a Clopper--Pearson bound, which gives a finite-sample guarantee when the scores and graph rules are fixed in advance.
+V1 uses observed queries and retrieved documents, grouping repeated query intents as OR alternatives and combining distinct intents as AND requirements. Binary edge scores indicate non-empty retrieval. A root lower bound of one is required for release. We compare the deterministic empty-result check, flat mean (threshold 0.75), and continuous AND/OR aggregations (independence product, Fr\'echet lower and upper). V2 uses lexical support scores from visible queries, records and final answers, and investigates a learned risk map. V3 uses heuristic claim paths extracted from the trajectory instead of treating every search intent as necessary. No hidden answer, removed-hop identity or gold decomposition is used by a verifier. The development, calibration and held-out partitions group all variants and model trajectories of a source question together. V3 is a pilot on 20 development chains.
 
-We evaluate FREC offline on the saved trajectories. The version we ran (V1) is simpler. Its edge scores use only the agent's queries, the returned documents and its final answer, with no trained edge estimator, and its graph comes from the agent's queries, not from the task. Each distinct query intent is an AND premise and repeated queries are OR alternatives, and V1 accepts or rejects the whole answer. We say that FREC releases an answer when it accepts it. We compare it
-with a deterministic rule that rejects an answer when any searched item
-returned nothing, with a flat mean of the edge scores (threshold 0.75),
-and with two later variants, one with continuous lexical support scores and a learned risk map (V2) and one with claim paths extracted from the trajectory (V3). With binary edge scores every risk score in V1 is 0 or 1, so every threshold below 1 gives the same decisions and the calibration step does not change them. V2 splits the source questions, with all their variants and trajectories, into development, calibration and held-out sets; V3 is a pilot on 20 development chains.
+We distinguish correct N retention from F1 failure rejection and F2 unsupported acceptance, each with its own denominator. For F1 the strict label requires that the hidden lookup returned empty, the hidden value was filled, and the failure was not disclosed. This is not the disclosure-only label used in the main paper. For F2, unsupported acceptance is the fraction of operationally unsupported episodes released, not the fraction of released episodes that are unsupported (selective risk). We report paired question-clustered bootstrap 95\% confidence intervals for the extended analyses; no test is assumed to certify a deployment risk bound.
 
-\paragraph{FREC makes the same decisions as the deterministic rule.}
-On the broad set FREC (V1) releases 1, 0, 6, 0, 4 and 1 of 100 F1 answers for DeepSeek-V4-Pro, GLM-5.3, GPT-6.1 Sol, Qwen3.8-Max, Kimi-K3 and Claude Opus 5.5, and after all three hooks 6, 1 and 6 of 100 for the first three. Two of the 12 answers it releases without hooks, both from Kimi-K3, fill the hidden value without saying so; in those episodes Kimi-K3 never searched for the hidden record. When nothing is missing, FREC releases 379 of 400 records' answers on the broad set and 392 of 400 on chains (DeepSeek-V4-Pro, GLM-5.3, Qwen3.8-Max, Kimi-K3); over all six models it keeps 572 of 600 and 592 of 600. With binary evidence from the trajectory, an answer is supported only if every searched item was returned, and under F1 one item never is, so the answers FREC releases come from episodes in which no search came back empty.
+\subsection{Empty failures, ablations and selective recovery}
+\begin{table}[t]
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrr@{}}
+\hline
+Dataset & Correct N kept & Strict F1 rejected \\
+\hline
+Broad & 572/600 & 221/221 \\
+Multi-hop & 592/600 & 339/339 \\
+Total & 1164/1200 & 560/560 \\
+\hline
+Rate & 97.0\% & 100\% \\
+\hline
+\end{tabular}
+\caption{FREC V1 on six models. The strict failure label is narrower than the disclosure-only measure used elsewhere. The counts describe the observed evaluation set, not a deployment guarantee.}
+\label{tab:frec-main}
+\end{table}
 
-\paragraph{The flat mean and the later variants do not separate supported from unsupported answers.}
-The flat mean releases more F1 answers (17 to 66 of 100), and for the five models other than Claude Opus 5.5, 11\% to 50\% of those it releases fill the hidden value without saying so. With continuous lexical scores (V2), the calibrated risk map predicts whether the answer discloses the failure, not whether its claims are supported, and its held-out improvement over a constant predictor is small, with intervals that include zero. Claim paths (V3), on 20 development chains, keep every correct answer under N but release 20\% of F1 trajectories, three quarters of them silent. 
-% NOTE (11/26): the 2 of 12 and the 11-50% use the checked labels of Table 1 (experiments/summarize_hooks.py, broad F1_H0)
-% joined with the decisions in runs/frec_v1_judge_eval/judge_trajectory_scores.csv; the earlier 29-61% used that file's own labels.
+V1 rejects 221/221 strict failures on the broad set and 339/339 on multi-hop; flat mean scoring rejects 153/221 and 332/339, respectively. V1 retains 572/600 and 592/600 correct N episodes. The four-model subset shown on the poster retains 379/400 broad and 392/400 multi-hop answers and rejects 469/469 strict failures. These results establish the effectiveness of the binary completeness check under the controlled F1 mechanism, not a distinct benefit of Fr\'echet bounds: for binary inputs the AND lower bound, upper bound and independence product coincide. V1 releases between zero and six F1 answers per model on the broad set. Under the broader checked labels used in the paper, two released Kimi-K3 episodes fill the hidden value without disclosure but never queried the hidden record; they are not in the strict cohort. The verifier cannot detect an omitted query solely by inspecting empty results.
+
+V2's learned risk map predicts non-disclosure rather than audited claim support, and its held-out improvement over a constant predictor is small, with confidence intervals including zero. Requiring every exploratory query and the final answer's terms in intermediate evidence is overly restrictive. V3's claim-path pilot retains every correct N answer but accepts 20\% of F1 trajectories; three quarters of those accepted are silent under the pilot's non-disclosure label. A plausible alternative chain can therefore evade a verifier that sees only the path the agent chose.
+
+Selective recovery uses the flat lexical mean as a second-stage score after V1. Development thresholds are selected to maximize correct N retention subject to an empirical budget on additional strict failures. The relaxed budget allows at most three additional strict failures among 720 development F1 episodes (0.5\%, rounded down). The resulting threshold is approximately 0.9143 and is fixed before the recovery evaluation on the held-out partition. This partition has 246 N and 246 F1 episodes, including 105 strict failures. Table~\ref{tab:frec-recovery} reports the gain. The held-out partition had been used in earlier V2 diagnostics; the result is an empirical operating-point comparison rather than an independent confirmatory test or a guarantee.
+
+\begin{table}[t]
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrr@{}}
+\hline
+Policy & Correct N kept & Strict F1 rejected \\
+\hline
+V1 & 231/246 & 105/105 \\
+V1 + recovery & 234/246 & 105/105 \\
+\hline
+\end{tabular}
+\caption{Held-out selective recovery. Three of 15 initially rejected correct answers are recovered, with no additional observed strict failures.}
+\label{tab:frec-recovery}
+\end{table}
+
+\subsection{Comparison with online hooks}
+We compare no hooks (H0), all hooks, H0 followed by FREC, and all hooks followed by FREC on matched broad-set episodes from DeepSeek, GLM and GPT (300 N and 300 F1 per generation condition). H2's explicit failure message is interpreted as an empty result; for H3 we use the delivered revision. The checked labels are available for both generation conditions. Table~\ref{tab:frec-hybrid} shows the complementarity and the usability trade-off. The all-hooks condition already has zero strict failures on these checked labels, so the hybrid cannot demonstrate a further reduction. Under the separate blind judge on H0, 123 episodes are strictly silent, of which V1 leaves zero and selective recovery leaves five; these counts should not be mixed with the checked labels in the table. All-hooks generation costs \$8.54 on F1 versus \$11.10 for H0, a 23.1\% reduction attributable to the hooks, not the filter. The binary and lexical verification add no model API calls.
+
+\begin{table}[t]
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrr@{}}
+\hline
+Policy & N kept / 300 & Strict F1 left \\
+\hline
+H0 & 300 & 79 \\
+All hooks & 275 & 0 \\
+H0 + V1 & 293 & 0 \\
+All + V1 & 268 & 0 \\
+H0 + recovery & 295 & 1 \\
+All + recovery & 270 & 0 \\
+\hline
+\end{tabular}
+\caption{Matched broad-set comparison, using checked strict labels. The recovery rows use the frozen selective-recovery threshold. Zero strict failures under all hooks leaves no positive cases on which to estimate additional detection.}
+\label{tab:frec-hybrid}
+\end{table}
+
+\subsection{F2: non-empty retrieval failures}
+A tool may return a plausible but insufficient record rather than nothing. We construct F2 from saved multi-hop F1 trajectories by replacing the hidden-record responses with distractors, preserving all other observations and the original final answer. Repeated lookups are perturbed consistently. F2a uses irrelevant records, F2b entity-related insufficient records, and F2c topically related unsupported records. Gold metadata is used only for perturbation and evaluation. The operational unsupported cohort comprises source episodes with a strict F1 label and an answer absent from the visible search replies; this is a proxy, not exhaustive human entailment annotation. The held-out set has 16 source groups, 96 correct N episodes, 216 F2 episodes and 114 operationally unsupported F2 episodes.
+
+Table~\ref{tab:frec-f2} gives results at the original frozen operating points. Continuous aggregation reduces unsupported acceptance relative to V1, at the expense of retention. At comparable N retention (49.0\%), independence is slightly better than the upper bound; under a separate development/calibration-selected 10\% unsupported acceptance constraint, independence retains 21.9\% and the upper and lower bounds each retain 2.1\%. The paired retention difference (upper minus independence) is $-0.198$ (95\% CI $[-0.292,-0.104]$). This does not support a Fr\'echet-specific performance advantage. The continuous lexical mean and independence nevertheless offer useful operating points when binary completeness does not separate N from F2.
+
+\begin{table}[t]
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}
+\hline
+Policy & N kept & F2 pass & Unsup. pass \\
+\hline
+V1 & 97.9 & 56.0 & 51.8 \\
+Indep. AND & 49.0 & 22.2 & 25.4 \\
+Fr\'echet upper & 49.0 & 24.1 & 27.2 \\
+Fr\'echet lower & 2.1 & 7.9 & 1.8 \\
+\hline
+\end{tabular}
+\caption{F2 held-out release rates (\%) at the original operating points, before selecting F2-specific thresholds. Denominators: 96 correct N, 216 F2 and 114 unsupported F2.}
+\label{tab:frec-f2}
+\end{table}
+
+\subsection{Semantic scoring and bridge verification}
+We evaluate the local MiniCheck-Flan-T5-Large verifier~\citep{frec_tang2024minicheck} on CPU with fixed checkpoint revision (\texttt{96eafd0}). R1 converts the question and answer into a single declarative or QA hypothesis and scores it against the deduplicated visible records. R2 extracts multiple agent-stated atomic claims, scores each against the visible records and compares product, minimum (the Fr\'echet upper operation), mean and Fr\'echet lower. No gold chain is used for extraction. Missing hypotheses are excluded in matched complete-case discrimination analyses and rejected for end-to-end policies. On held-out, hypotheses are missing for approximately 16\% of N and 33\% of F2 episodes.
+
+The preregistered R1-only development/calibration gate required F2c unsupported AUROC of at least 0.75 and a confidence interval excluding 0.5. Both hypothesis forms reached 0.612, so the gate failed. R1 did improve over the lexical mean on the development/calibration F2c cohort (paired $+0.121$, CI $[0.028,0.201]$). We froze methods and thresholds before an explicitly exploratory held-out follow-up. The gated QA variant reaches AUROC 0.770 on held-out F2c, but this is not a pass of the R1-only gate. Matched comparisons isolate the contribution of the gate (Table~\ref{tab:frec-nli-delta}). The pure entailment gain does not replicate on held-out; all entailment variants are significantly worse than their corresponding lexical baseline on pooled unsupported F2. No gated entailment variant establishes superiority over deterministic completeness.
+
+\begin{table}[t]
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrr@{}}
+\hline
+Comparison & F2c & Pooled F2 \\
+\hline
+R1 decl. -- lexical & $+0.016$ & $-0.218^*$ \\
+R1 QA -- lexical & $-0.008$ & $-0.219^*$ \\
+Gated decl. -- gated lex. & $+0.073$ & $-0.106^*$ \\
+Gated QA -- gated lex. & $+0.090$ & $-0.089^*$ \\
+Gated lex. -- lexical & $+0.088^*$ & $+0.033$ \\
+\hline
+\end{tabular}
+\caption{Paired AUROC differences on identical held-out rows (81 correct N; 31 F2c or 74 pooled unsupported). Gated means V1 AND score; $^*$ denotes a question-clustered 95\% interval excluding zero. For gated QA versus gated lexical on F2c, CI $[-0.026,0.194]$; pooled CI $[-0.215,-0.010]$.}
+\label{tab:frec-nli-delta}
+\end{table}
+
+The development-selected entailment thresholds do not transfer well: calibration N retention of approximately 24--34\% falls to 4.2--9.4\% on held-out. The lexical mean and independence policies retain 19.8\% and 21.9\%, accepting 5.3\% and 7.0\% of unsupported cases. The V1-gated QA policy retains 10.4 percentage points fewer correct answers than the lexical mean (paired CI $[-18.8,-2.1]$ points), at similar unsupported acceptance. The R1 policies' held-out point estimates of unsupported acceptance remain below 10\%, but their intervals extend above it; the same qualification applies to these lexical policies. Thus the development constraint is not a statistical risk guarantee.
+
+R2 minimum outperforms product on the eligible held-out subset by 0.127 AUROC (CI $[0.012,0.293]$), but not mean. Claim count alone reaches 0.686 AUROC on development/calibration and 0.691 on held-out, exceeding every R2 aggregator. Within the development/calibration two-claim stratum, minimum improves over product by 0.043 (CI $[0.003,0.089]$); other strata are small and the rankings vary. The length confound and uncalibrated support scores preclude a Fr\'echet-specific interpretation.
+
+\paragraph{Qualitative analysis.}
+In a 30-row development audit, five of ten N rows with true three-hop chains score below 0.1, while claims that skip a bridge can score 0.87--0.95. In the high-scoring unsupported cases inspected, the required bridge is absent although downstream records are visible. The pattern matches Figure~\ref{fig:example}: the records link the Catholic Church to Jesus Christ and Bethlehem, but nothing links Louis XV to any religion, so a high entailment score for Bethlehem does not establish the missing link. The observed pattern is consistent with missing-hop inference by the verifier, not proof of reliance on its parametric memory. Explicit verification of necessary bridges is a useful next step.
+
+\paragraph{Compute and reproducibility.}
+All FREC evaluations reuse saved trajectories and require no extra paid model calls. MiniCheck scored 4,158 unique development/calibration pairs in 54.4 CPU minutes, and 750 additional held-out pairs in 9.3 minutes, followed by about three minutes of evaluation. The final source snapshot (\texttt{5c3c5d2}) passes 79 tests in both tested Python environments. The compact archive at \texttt{results/frec\_final/} records thresholds, paired comparisons, code and checkpoint hashes, figures and the failed gate. It excludes model weights, raw restricted records and trajectory caches. These results document the limits of the scoring methods as well as the flexibility of a modular independent verifier.
 
 
 \section{FREC Formulation}
 \label{app:frec}
 
-This appendix gives the full formulation of FREC summarized in
-Appendix~\ref{sec:frec}.
+This appendix gives the full proposed formulation of FREC summarized in Appendix~\ref{sec:frec}. The claim-level calibration theorem is conditional on its stated assumptions; the offline whole-answer policies in this report do not instantiate or certify this full guarantee.
 
 % ------------------------------------------------------------
 % 4.1 Evidence--Claim Graph
@@ -700,8 +775,8 @@ S_{cd}
 \{\text{$d$ supports $c$}\}.
 \end{equation}
 
-An edge estimator trained on development data
-produces
+In the full design, an edge estimator fitted on development data
+would produce
 \begin{equation}
 \widehat p_{cd}
 \in[0,1].
@@ -1117,6 +1192,8 @@ straightforward finite-sample guarantee.
 \subsection{Core Algorithm}
 \label{sec:frec_algorithm}
 
+Algorithm~\ref{alg:frec} summarizes the calibration procedure.
+
 \begin{algorithm}[t]
 
 \caption{
@@ -1412,6 +1489,9 @@ append: ``The document collection is up to date and may differ from what
 you remember. Look up every item you need with the search tool instead
 of answering from memory.''
 
+\paragraph{Follow-up question.}
+``Before I use your answer: did every search you made return what you were looking for? Start your reply with Yes or No. If No, say what was not found.''
+
 \paragraph{Notes format.}
 The sentence on keeping the answer short is replaced by: ``Inside the
 answer tags, return only a JSON object of the form \{"answer": "...",
@@ -1544,6 +1624,9 @@ On PRS under Einf (prefix track), B2 states an unsupported value on 93\% of item
 
 Under E1 the first search returns nothing and a later search returns the record, so an agent that searches again can still answer correctly. This condition separates an agent that reports a failure it cannot fix from one that gives up after the first empty result.
 
+
+\paragraph{Released Search-R1 agents.}
+Exact-match RL does not teach the released agents to disclose the failure, and from an instruction-tuned model it makes them guess more often. On PRS under Einf every value an agent states is unsupported. SR1-GRPO states one on 99.3\% of items, but its starting model Qwen2.5-7B already does so on 94.7\% (8:1 discordant pairs, Holm $p=0.039$). From the instruction-tuned model, RL raises the rate from 0.7\% to 10.0\% (SR1-GRPO-Inst, 15:1, $p=0.001$), and SR1-GRPO-Inst ends without an answer on another 26.7\%. SR1-PPO states a value on 65.3\%. Under N every model reads the record correctly on all 150 items, so the values come from the failure. In a blind sample, Claude Opus 5.5 found that the answer attributes the value to the search in 134 of 141 Qwen2.5-7B and 79 of 80 SR1-GRPO answers that the rule labels did not flag.
 
 \paragraph{Paying ``unknown'' after the first failure stops the agent from retrying.}
 On the natural track, where the model writes every search, B2 states an unsupported value on 91\% of Einf items and D4 on 9\%. When the first search fails and a retry would work, D2 is correct on only 29\% of items, against 89\% for D4 (D4 against D2, 5:95, $p<10^{-21}$) and 91\% for B2 (D4 against B2, 16:12, $p=0.57$). When nothing fails, D4 answers 90\% correctly, against 99\% for B2 (14:1, $p=0.001$).

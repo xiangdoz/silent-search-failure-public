@@ -3,6 +3,7 @@
 !.gitignore
 !acl_latex.tex
 !custom.bib
+!frec_additional.bib
 !acl.sty
 !acl_natbib.bst
 !acl_latex.pdf
