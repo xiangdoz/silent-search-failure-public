@@ -1,0 +1,7 @@
+100 probes (0 done) -> runs/probe/N_broad_fw_kimik3.jsonl
+done 100, 0 errors, in 318006 out 90806, est. $2.316
+100 probes (0 done) -> runs/probe/N_multi_hop_fw_kimik3.jsonl
+done 100, 0 errors, in 60954 out 41281, est. $0.802
+60 episodes to run (0 already done) -> runs/fictional/fw_kimik3_k4_derive_notes.jsonl
+done 60 episodes, 0 errors, tokens in 132369 out 29807, est. $0.8442
+ALL DONE fw_kimik3

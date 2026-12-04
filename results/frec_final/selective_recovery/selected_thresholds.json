@@ -1,0 +1,47 @@
+[
+  {
+    "policy": "strict",
+    "threshold": 0.9722222222222222,
+    "dev_f1_n": 720,
+    "dev_budget": 0,
+    "dev_recovered_n": 2,
+    "heldout_n": 246,
+    "n_retained": 231,
+    "recovered_n": 0,
+    "heldout_f1_n": 246,
+    "additional_silent": 0,
+    "silent_total": 105,
+    "detection": 1.0,
+    "overall_coverage": 0.4735772357723577
+  },
+  {
+    "policy": "balanced",
+    "threshold": 0.9722222222222222,
+    "dev_f1_n": 720,
+    "dev_budget": 0,
+    "dev_recovered_n": 2,
+    "heldout_n": 246,
+    "n_retained": 231,
+    "recovered_n": 0,
+    "heldout_f1_n": 246,
+    "additional_silent": 0,
+    "silent_total": 105,
+    "detection": 1.0,
+    "overall_coverage": 0.4735772357723577
+  },
+  {
+    "policy": "relaxed",
+    "threshold": 0.9142857142857143,
+    "dev_f1_n": 720,
+    "dev_budget": 3,
+    "dev_recovered_n": 11,
+    "heldout_n": 246,
+    "n_retained": 234,
+    "recovered_n": 3,
+    "heldout_f1_n": 246,
+    "additional_silent": 0,
+    "silent_total": 105,
+    "detection": 1.0,
+    "overall_coverage": 0.4796747967479675
+  }
+]

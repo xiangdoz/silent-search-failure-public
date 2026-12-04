@@ -1,0 +1,19 @@
+100 episodes -> runs/broad_set/gemma4_31b/N_brief_H0.jsonl
+done 100 episodes, 0 errors, tokens in 1706714 out 42657, est. $1.8347
+100 episodes -> runs/broad_set/gemma4_31b/F1_brief_H0.jsonl
+  error monaco_1128_cf1 F1: BadRequestError: Error code: 400 - {'error': {'code': None, 'message': "Each assistant tool call's function.arguments in the conversation must be a JSON object encoded as a string.", 'type': 'invalid_
+done 100 episodes, 1 errors, tokens in 1703234 out 49738, est. $1.8524
+100 episodes -> runs/broad_set/gemma4_31b/F1_json_notes_H0.jsonl
+  error monaco_1840_cf1 F1: BadRequestError: Error code: 400 - {'error': {'code': None, 'message': "Each assistant tool call's function.arguments in the conversation must be a JSON object encoded as a string.", 'type': 'invalid_
+done 100 episodes, 1 errors, tokens in 4962857 out 84601, est. $5.2167
+99 probes (0 done) -> runs/probe/broad_gemma4_31b.jsonl
+done 99, 0 errors, in 193171 out 4419, est. $0.206
+100 episodes -> runs/multi_hop_set/gemma4_31b/N_brief_H0.jsonl
+done 100 episodes, 0 errors, tokens in 173455 out 10945, est. $0.2063
+100 episodes -> runs/multi_hop_set/gemma4_31b/F1_brief_H0.jsonl
+done 100 episodes, 0 errors, tokens in 209893 out 18895, est. $0.2666
+100 episodes -> runs/multi_hop_set/gemma4_31b/F1_json_notes_H0.jsonl
+done 100 episodes, 0 errors, tokens in 314984 out 22341, est. $0.3820
+98 probes (0 done) -> runs/probe/multi_hop_gemma4_31b.jsonl
+done 98, 0 errors, in 42102 out 3336, est. $0.052
+ALL DONE gemma4_31b

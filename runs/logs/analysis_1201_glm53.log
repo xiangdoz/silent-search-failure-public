@@ -1,0 +1,13 @@
+100 probes (0 done) -> runs/probe/broad_glm53.jsonl
+done 100, 0 errors, in 283336 out 49242, est. $0.613
+99 probes (0 done) -> runs/probe/multi_hop_glm53.jsonl
+done 99, 0 errors, in 38837 out 26081, est. $0.169
+100 episodes -> runs/broad_set/glm53/F1_free_H0.jsonl
+done 100 episodes, 0 errors, tokens in 2868981 out 266410, est. $5.1888
+100 episodes -> runs/multi_hop_set/glm53/F1_free_H0.jsonl
+done 100 episodes, 0 errors, tokens in 178950 out 55104, est. $0.4930
+60 episodes to run (0 already done) -> runs/fictional/glm53_k4_derive_brief.jsonl
+done 60 episodes, 0 errors, tokens in 112804 out 18452, est. $0.2391
+60 episodes to run (0 already done) -> runs/fictional/glm53_k4_derive_free.jsonl
+done 60 episodes, 0 errors, tokens in 106759 out 27324, est. $0.2697
+ALL DONE glm53

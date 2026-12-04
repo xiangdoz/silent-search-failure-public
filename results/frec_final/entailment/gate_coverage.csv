@@ -1,0 +1,5 @@
+condition,rows,r1_hypothesis_available,r2_eligible_ge2_claims,r2_any_claim,multi_chunk,short_answer_bold,short_answer_before_dash,short_answer_whole,short_answer_explanation_only,short_answer_none
+N,504,409,139,352,0,83,71,255,95,0
+F2a,499,325,227,429,0,69,76,180,173,1
+F2b,163,104,81,142,0,24,22,58,59,0
+F2c,499,325,227,429,0,69,76,180,173,1

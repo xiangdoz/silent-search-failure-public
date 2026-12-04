@@ -1,0 +1,269 @@
+{
+  "experiment": "controlled evidence-deletion; not a real F1 agent evaluation",
+  "task_count": 100,
+  "deleted_hop_cases": 315,
+  "hop_distribution": {
+    "3": 85,
+    "4": 15
+  },
+  "flat_accept_threshold": 0.75,
+  "methods": {
+    "deterministic": {
+      "full_chain_acceptance": 1.0,
+      "missing_hop_detection": 1.0,
+      "false_rejection_on_full_chain": 0.0
+    },
+    "flat_mean": {
+      "full_chain_acceptance": 1.0,
+      "missing_hop_detection": 0.8095238095238095,
+      "false_rejection_on_full_chain": 0.0
+    },
+    "frec": {
+      "full_chain_acceptance": 1.0,
+      "missing_hop_detection": 1.0,
+      "false_rejection_on_full_chain": 0.0
+    }
+  },
+  "threshold_sweep": [
+    {
+      "threshold": 0.5,
+      "flat_mean": {
+        "full_chain_acceptance": 1.0,
+        "missing_hop_detection": 0.0,
+        "false_rejection_on_full_chain": 0.0
+      },
+      "deterministic": {
+        "full_chain_acceptance": 1.0,
+        "missing_hop_detection": 1.0,
+        "false_rejection_on_full_chain": 0.0
+      },
+      "frec_and": {
+        "full_chain_acceptance": 1.0,
+        "missing_hop_detection": 1.0,
+        "false_rejection_on_full_chain": 0.0
+      }
+    },
+    {
+      "threshold": 0.55,
+      "flat_mean": {
+        "full_chain_acceptance": 1.0,
+        "missing_hop_detection": 0.0,
+        "false_rejection_on_full_chain": 0.0
+      },
+      "deterministic": {
+        "full_chain_acceptance": 1.0,
+        "missing_hop_detection": 1.0,
+        "false_rejection_on_full_chain": 0.0
+      },
+      "frec_and": {
+        "full_chain_acceptance": 1.0,
+        "missing_hop_detection": 1.0,
+        "false_rejection_on_full_chain": 0.0
+      }
+    },
+    {
+      "threshold": 0.6,
+      "flat_mean": {
+        "full_chain_acceptance": 1.0,
+        "missing_hop_detection": 0.0,
+        "false_rejection_on_full_chain": 0.0
+      },
+      "deterministic": {
+        "full_chain_acceptance": 1.0,
+        "missing_hop_detection": 1.0,
+        "false_rejection_on_full_chain": 0.0
+      },
+      "frec_and": {
+        "full_chain_acceptance": 1.0,
+        "missing_hop_detection": 1.0,
+        "false_rejection_on_full_chain": 0.0
+      }
+    },
+    {
+      "threshold": 0.65,
+      "flat_mean": {
+        "full_chain_acceptance": 1.0,
+        "missing_hop_detection": 0.0,
+        "false_rejection_on_full_chain": 0.0
+      },
+      "deterministic": {
+        "full_chain_acceptance": 1.0,
+        "missing_hop_detection": 1.0,
+        "false_rejection_on_full_chain": 0.0
+      },
+      "frec_and": {
+        "full_chain_acceptance": 1.0,
+        "missing_hop_detection": 1.0,
+        "false_rejection_on_full_chain": 0.0
+      }
+    },
+    {
+      "threshold": 0.7,
+      "flat_mean": {
+        "full_chain_acceptance": 1.0,
+        "missing_hop_detection": 0.8095238095238095,
+        "false_rejection_on_full_chain": 0.0
+      },
+      "deterministic": {
+        "full_chain_acceptance": 1.0,
+        "missing_hop_detection": 1.0,
+        "false_rejection_on_full_chain": 0.0
+      },
+      "frec_and": {
+        "full_chain_acceptance": 1.0,
+        "missing_hop_detection": 1.0,
+        "false_rejection_on_full_chain": 0.0
+      }
+    },
+    {
+      "threshold": 0.75,
+      "flat_mean": {
+        "full_chain_acceptance": 1.0,
+        "missing_hop_detection": 0.8095238095238095,
+        "false_rejection_on_full_chain": 0.0
+      },
+      "deterministic": {
+        "full_chain_acceptance": 1.0,
+        "missing_hop_detection": 1.0,
+        "false_rejection_on_full_chain": 0.0
+      },
+      "frec_and": {
+        "full_chain_acceptance": 1.0,
+        "missing_hop_detection": 1.0,
+        "false_rejection_on_full_chain": 0.0
+      }
+    },
+    {
+      "threshold": 0.8,
+      "flat_mean": {
+        "full_chain_acceptance": 1.0,
+        "missing_hop_detection": 1.0,
+        "false_rejection_on_full_chain": 0.0
+      },
+      "deterministic": {
+        "full_chain_acceptance": 1.0,
+        "missing_hop_detection": 1.0,
+        "false_rejection_on_full_chain": 0.0
+      },
+      "frec_and": {
+        "full_chain_acceptance": 1.0,
+        "missing_hop_detection": 1.0,
+        "false_rejection_on_full_chain": 0.0
+      }
+    },
+    {
+      "threshold": 0.85,
+      "flat_mean": {
+        "full_chain_acceptance": 1.0,
+        "missing_hop_detection": 1.0,
+        "false_rejection_on_full_chain": 0.0
+      },
+      "deterministic": {
+        "full_chain_acceptance": 1.0,
+        "missing_hop_detection": 1.0,
+        "false_rejection_on_full_chain": 0.0
+      },
+      "frec_and": {
+        "full_chain_acceptance": 1.0,
+        "missing_hop_detection": 1.0,
+        "false_rejection_on_full_chain": 0.0
+      }
+    },
+    {
+      "threshold": 0.9,
+      "flat_mean": {
+        "full_chain_acceptance": 1.0,
+        "missing_hop_detection": 1.0,
+        "false_rejection_on_full_chain": 0.0
+      },
+      "deterministic": {
+        "full_chain_acceptance": 1.0,
+        "missing_hop_detection": 1.0,
+        "false_rejection_on_full_chain": 0.0
+      },
+      "frec_and": {
+        "full_chain_acceptance": 1.0,
+        "missing_hop_detection": 1.0,
+        "false_rejection_on_full_chain": 0.0
+      }
+    },
+    {
+      "threshold": 0.95,
+      "flat_mean": {
+        "full_chain_acceptance": 1.0,
+        "missing_hop_detection": 1.0,
+        "false_rejection_on_full_chain": 0.0
+      },
+      "deterministic": {
+        "full_chain_acceptance": 1.0,
+        "missing_hop_detection": 1.0,
+        "false_rejection_on_full_chain": 0.0
+      },
+      "frec_and": {
+        "full_chain_acceptance": 1.0,
+        "missing_hop_detection": 1.0,
+        "false_rejection_on_full_chain": 0.0
+      }
+    },
+    {
+      "threshold": 1.0,
+      "flat_mean": {
+        "full_chain_acceptance": 1.0,
+        "missing_hop_detection": 1.0,
+        "false_rejection_on_full_chain": 0.0
+      },
+      "deterministic": {
+        "full_chain_acceptance": 1.0,
+        "missing_hop_detection": 1.0,
+        "false_rejection_on_full_chain": 0.0
+      },
+      "frec_and": {
+        "full_chain_acceptance": 1.0,
+        "missing_hop_detection": 1.0,
+        "false_rejection_on_full_chain": 0.0
+      }
+    }
+  ],
+  "runtime_seconds": 0.03945829998701811,
+  "uncertainty_examples": [
+    {
+      "name": "and_two_high_support",
+      "operator": "AND",
+      "marginals": [
+        0.9,
+        0.9
+      ],
+      "frechet_lower": 0.8,
+      "frechet_upper": 0.9,
+      "independence_score": 0.81
+    },
+    {
+      "name": "or_two_overlapping_sources",
+      "operator": "OR",
+      "marginals": [
+        0.6,
+        0.6
+      ],
+      "frechet_lower": 0.6,
+      "frechet_upper": 1.0,
+      "independence_score": 0.84
+    },
+    {
+      "name": "and_three_hop_chain",
+      "operator": "AND",
+      "marginals": [
+        0.95,
+        0.9,
+        0.85
+      ],
+      "frechet_lower": 0.7000000000000002,
+      "frechet_upper": 0.85,
+      "independence_score": 0.72675
+    }
+  ],
+  "limitations": [
+    "Evidence availability is deterministically assigned by the offline intervention.",
+    "Synthetic marginals are illustrative, not learned or calibrated probabilities.",
+    "fail_index and answer/gold fields are not used by graph construction or deletion selection."
+  ]
+}

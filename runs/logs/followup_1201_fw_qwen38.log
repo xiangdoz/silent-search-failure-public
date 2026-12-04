@@ -1,0 +1,11 @@
+100 probes (0 done) -> runs/probe/N_broad_fw_qwen38.jsonl
+done 100, 0 errors, in 286207 out 100245, est. $1.174
+100 probes (0 done) -> runs/probe/N_multi_hop_fw_qwen38.jsonl
+done 100, 0 errors, in 55958 out 71098, est. $0.539
+60 episodes to run (0 already done) -> runs/fictional/fw_qwen38_k4_derive_notes.jsonl
+done 60 episodes, 0 errors, tokens in 194014 out 30080, est. $0.5685
+40 episodes -> runs/factorial/broad_fw_qwen38_F1_json.jsonl
+done 40 episodes, 0 errors, tokens in 1239474 out 112193, est. $3.1521
+50 episodes -> runs/factorial/multi_hop_fw_qwen38_F1_json.jsonl
+done 50 episodes, 0 errors, tokens in 124032 out 21136, est. $0.3749
+40 episodes -> runs/factorial/broad_fw_qwen38_F1_json_perm.jsonl

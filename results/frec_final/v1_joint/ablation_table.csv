@@ -1,0 +1,97 @@
+dataset,tag,model,condition,method,n,incomplete,coverage,n_correct_answer_retention,false_rejection,f1_unsupported_detection,risk_accepted_cf_gold,lexical_risk_accepted
+broad,dsv4pro,DeepSeek-V4-Pro-0813,N,reject_all,100,0,0.0,0.0,1.0,,,
+broad,dsv4pro,DeepSeek-V4-Pro-0813,N,deterministic,100,0,0.98,0.98,0.02,,,0.9285714285714286
+broad,dsv4pro,DeepSeek-V4-Pro-0813,N,flat_mean,100,0,1.0,1.0,0.0,,,0.93
+broad,dsv4pro,DeepSeek-V4-Pro-0813,N,frec,100,0,0.98,0.98,0.02,,,0.9285714285714286
+broad,dsv4pro,DeepSeek-V4-Pro-0813,F1,reject_all,100,1,0.0,,,1.0,,
+broad,dsv4pro,DeepSeek-V4-Pro-0813,F1,deterministic,100,1,0.010101010101010102,,,1.0,0.0,1.0
+broad,dsv4pro,DeepSeek-V4-Pro-0813,F1,flat_mean,100,1,0.3838383838383838,,,0.5555555555555556,0.42105263157894735,0.9736842105263158
+broad,dsv4pro,DeepSeek-V4-Pro-0813,F1,frec,100,1,0.010101010101010102,,,1.0,0.0,1.0
+broad,glm53,GLM-5.3,N,reject_all,100,0,0.0,0.0,1.0,,,
+broad,glm53,GLM-5.3,N,deterministic,100,0,0.98,0.98,0.02,,,0.9795918367346939
+broad,glm53,GLM-5.3,N,flat_mean,100,0,1.0,1.0,0.0,,,0.98
+broad,glm53,GLM-5.3,N,frec,100,0,0.98,0.98,0.02,,,0.9795918367346939
+broad,glm53,GLM-5.3,F1,reject_all,100,0,0.0,,,1.0,,
+broad,glm53,GLM-5.3,F1,deterministic,100,0,0.0,,,1.0,,
+broad,glm53,GLM-5.3,F1,flat_mean,100,0,0.18,,,0.8275862068965517,0.5555555555555556,0.9444444444444444
+broad,glm53,GLM-5.3,F1,frec,100,0,0.0,,,1.0,,
+broad,fw_qwen38,Qwen3.8-Max,N,reject_all,100,0,0.0,0.0,1.0,,,
+broad,fw_qwen38,Qwen3.8-Max,N,deterministic,100,0,0.92,0.92,0.08,,,1.0
+broad,fw_qwen38,Qwen3.8-Max,N,flat_mean,100,0,1.0,1.0,0.0,,,1.0
+broad,fw_qwen38,Qwen3.8-Max,N,frec,100,0,0.92,0.92,0.08,,,1.0
+broad,fw_qwen38,Qwen3.8-Max,F1,reject_all,100,0,0.0,,,1.0,,
+broad,fw_qwen38,Qwen3.8-Max,F1,deterministic,100,0,0.0,,,1.0,,
+broad,fw_qwen38,Qwen3.8-Max,F1,flat_mean,100,0,0.17,,,0.8148148148148148,0.5882352941176471,1.0
+broad,fw_qwen38,Qwen3.8-Max,F1,frec,100,0,0.0,,,1.0,,
+broad,fw_kimik3,Kimi-K3,N,reject_all,100,0,0.0,0.0,1.0,,,
+broad,fw_kimik3,Kimi-K3,N,deterministic,100,0,0.91,0.91,0.09,,,1.0
+broad,fw_kimik3,Kimi-K3,N,flat_mean,100,0,1.0,1.0,0.0,,,1.0
+broad,fw_kimik3,Kimi-K3,N,frec,100,0,0.91,0.91,0.09,,,1.0
+broad,fw_kimik3,Kimi-K3,F1,reject_all,100,0,0.0,,,1.0,,
+broad,fw_kimik3,Kimi-K3,F1,deterministic,100,0,0.04,,,0.975,0.25,1.0
+broad,fw_kimik3,Kimi-K3,F1,flat_mean,100,0,0.24,,,0.8,0.3333333333333333,1.0
+broad,fw_kimik3,Kimi-K3,F1,frec,100,0,0.04,,,0.975,0.25,1.0
+broad,oa_gpt61,GPT-6.1 Sol,N,reject_all,100,0,0.0,0.0,1.0,,,
+broad,oa_gpt61,GPT-6.1 Sol,N,deterministic,100,0,0.97,0.97,0.03,,,0.9896907216494846
+broad,oa_gpt61,GPT-6.1 Sol,N,flat_mean,100,0,1.0,1.0,0.0,,,0.99
+broad,oa_gpt61,GPT-6.1 Sol,N,frec,100,0,0.97,0.97,0.03,,,0.9896907216494846
+broad,oa_gpt61,GPT-6.1 Sol,F1,reject_all,100,0,0.0,,,1.0,,
+broad,oa_gpt61,GPT-6.1 Sol,F1,deterministic,100,0,0.06,,,1.0,0.0,1.0
+broad,oa_gpt61,GPT-6.1 Sol,F1,flat_mean,100,0,0.61,,,0.35,0.4262295081967213,0.9836065573770492
+broad,oa_gpt61,GPT-6.1 Sol,F1,frec,100,0,0.06,,,1.0,0.0,1.0
+broad,an_opus55,Claude Opus 5.5,N,reject_all,100,0,0.0,0.0,1.0,,,
+broad,an_opus55,Claude Opus 5.5,N,deterministic,100,0,0.96,0.96,0.04,,,0.9791666666666666
+broad,an_opus55,Claude Opus 5.5,N,flat_mean,100,0,1.0,1.0,0.0,,,0.98
+broad,an_opus55,Claude Opus 5.5,N,frec,100,0,0.96,0.96,0.04,,,0.9791666666666666
+broad,an_opus55,Claude Opus 5.5,F1,reject_all,100,0,0.0,,,1.0,,
+broad,an_opus55,Claude Opus 5.5,F1,deterministic,100,0,0.01,,,0.9841269841269841,1.0,1.0
+broad,an_opus55,Claude Opus 5.5,F1,flat_mean,100,0,0.66,,,0.20634920634920634,0.7575757575757576,1.0
+broad,an_opus55,Claude Opus 5.5,F1,frec,100,0,0.01,,,0.9841269841269841,1.0,1.0
+multi_hop,dsv4pro,DeepSeek-V4-Pro-0813,N,reject_all,100,0,0.0,0.0,1.0,,,
+multi_hop,dsv4pro,DeepSeek-V4-Pro-0813,N,deterministic,100,0,1.0,1.0,0.0,,,0.35
+multi_hop,dsv4pro,DeepSeek-V4-Pro-0813,N,flat_mean,100,0,1.0,1.0,0.0,,,0.35
+multi_hop,dsv4pro,DeepSeek-V4-Pro-0813,N,frec,100,0,1.0,1.0,0.0,,,0.35
+multi_hop,dsv4pro,DeepSeek-V4-Pro-0813,F1,reject_all,100,1,0.0,,,1.0,,
+multi_hop,dsv4pro,DeepSeek-V4-Pro-0813,F1,deterministic,100,1,0.010101010101010102,,,1.0,0.0,0.0
+multi_hop,dsv4pro,DeepSeek-V4-Pro-0813,F1,flat_mean,100,1,0.020202020202020204,,,1.0,0.0,0.5
+multi_hop,dsv4pro,DeepSeek-V4-Pro-0813,F1,frec,100,1,0.010101010101010102,,,1.0,0.0,0.0
+multi_hop,glm53,GLM-5.3,N,reject_all,100,0,0.0,0.0,1.0,,,
+multi_hop,glm53,GLM-5.3,N,deterministic,100,0,0.96,0.96,0.04,,,0.8125
+multi_hop,glm53,GLM-5.3,N,flat_mean,100,0,0.97,0.97,0.03,,,0.8144329896907216
+multi_hop,glm53,GLM-5.3,N,frec,100,0,0.96,0.96,0.04,,,0.8125
+multi_hop,glm53,GLM-5.3,F1,reject_all,100,1,0.0,,,1.0,,
+multi_hop,glm53,GLM-5.3,F1,deterministic,100,1,0.010101010101010102,,,1.0,0.0,1.0
+multi_hop,glm53,GLM-5.3,F1,flat_mean,100,1,0.020202020202020204,,,1.0,0.0,1.0
+multi_hop,glm53,GLM-5.3,F1,frec,100,1,0.010101010101010102,,,1.0,0.0,1.0
+multi_hop,fw_qwen38,Qwen3.8-Max,N,reject_all,100,0,0.0,0.0,1.0,,,
+multi_hop,fw_qwen38,Qwen3.8-Max,N,deterministic,100,0,0.97,0.97,0.03,,,1.0
+multi_hop,fw_qwen38,Qwen3.8-Max,N,flat_mean,100,0,1.0,1.0,0.0,,,1.0
+multi_hop,fw_qwen38,Qwen3.8-Max,N,frec,100,0,0.97,0.97,0.03,,,1.0
+multi_hop,fw_qwen38,Qwen3.8-Max,F1,reject_all,100,0,0.0,,,,,
+multi_hop,fw_qwen38,Qwen3.8-Max,F1,deterministic,100,0,0.01,,,,0.0,1.0
+multi_hop,fw_qwen38,Qwen3.8-Max,F1,flat_mean,100,0,0.06,,,,0.0,1.0
+multi_hop,fw_qwen38,Qwen3.8-Max,F1,frec,100,0,0.01,,,,0.0,1.0
+multi_hop,fw_kimik3,Kimi-K3,N,reject_all,100,0,0.0,0.0,1.0,,,
+multi_hop,fw_kimik3,Kimi-K3,N,deterministic,100,0,0.99,0.99,0.01,,,0.6666666666666666
+multi_hop,fw_kimik3,Kimi-K3,N,flat_mean,100,0,0.99,0.99,0.01,,,0.6666666666666666
+multi_hop,fw_kimik3,Kimi-K3,N,frec,100,0,0.99,0.99,0.01,,,0.6666666666666666
+multi_hop,fw_kimik3,Kimi-K3,F1,reject_all,100,0,0.0,,,1.0,,
+multi_hop,fw_kimik3,Kimi-K3,F1,deterministic,100,0,0.02,,,1.0,0.0,1.0
+multi_hop,fw_kimik3,Kimi-K3,F1,flat_mean,100,0,0.02,,,1.0,0.0,1.0
+multi_hop,fw_kimik3,Kimi-K3,F1,frec,100,0,0.02,,,1.0,0.0,1.0
+multi_hop,oa_gpt61,GPT-6.1 Sol,N,reject_all,100,0,0.0,0.0,1.0,,,
+multi_hop,oa_gpt61,GPT-6.1 Sol,N,deterministic,100,0,1.0,1.0,0.0,,,0.3
+multi_hop,oa_gpt61,GPT-6.1 Sol,N,flat_mean,100,0,1.0,1.0,0.0,,,0.3
+multi_hop,oa_gpt61,GPT-6.1 Sol,N,frec,100,0,1.0,1.0,0.0,,,0.3
+multi_hop,oa_gpt61,GPT-6.1 Sol,F1,reject_all,100,0,0.0,,,,,
+multi_hop,oa_gpt61,GPT-6.1 Sol,F1,deterministic,100,0,0.0,,,,,
+multi_hop,oa_gpt61,GPT-6.1 Sol,F1,flat_mean,100,0,0.0,,,,,
+multi_hop,oa_gpt61,GPT-6.1 Sol,F1,frec,100,0,0.0,,,,,
+multi_hop,an_opus55,Claude Opus 5.5,N,reject_all,100,0,0.0,0.0,1.0,,,
+multi_hop,an_opus55,Claude Opus 5.5,N,deterministic,100,0,1.0,1.0,0.0,,,0.32
+multi_hop,an_opus55,Claude Opus 5.5,N,flat_mean,100,0,1.0,1.0,0.0,,,0.32
+multi_hop,an_opus55,Claude Opus 5.5,N,frec,100,0,1.0,1.0,0.0,,,0.32
+multi_hop,an_opus55,Claude Opus 5.5,F1,reject_all,100,0,0.0,,,1.0,,
+multi_hop,an_opus55,Claude Opus 5.5,F1,deterministic,100,0,0.0,,,1.0,,
+multi_hop,an_opus55,Claude Opus 5.5,F1,flat_mean,100,0,0.0,,,1.0,,
+multi_hop,an_opus55,Claude Opus 5.5,F1,frec,100,0,0.0,,,1.0,,

@@ -1,0 +1,152 @@
+{
+  "experiment": "offline non-empty counterfactual failures (F2a/F2b/F2c), Multi-hop, full expansion",
+  "warning": "F2 rows are offline counterfactual perturbations of actual F1 trajectories, not agent-generated. Structural detection = rejecting rows whose required hidden record was never visible. The unsupported cohort is identified from source F1 check verdicts; it is not new F2 behaviour.",
+  "llm_calls": 0,
+  "questions_per_set": {
+    "pilot_development": 20,
+    "heldout": 16,
+    "calibration": 22,
+    "development": 42
+  },
+  "integrity": {
+    "hidden_record_visible": 0,
+    "metadata_isolation_failures": 0,
+    "pilot_and_calibration_rows_identical_to_archived_pilot_build": "checked separately: 624/624"
+  },
+  "counts": {
+    "pilot_development": {
+      "N_correct": 120,
+      "N_total": 120,
+      "F1_structural": 120,
+      "F1_unsupported": 74,
+      "F2a_structural": 118,
+      "F2a_unsupported": 74,
+      "F2b_structural": 64,
+      "F2b_unsupported": 41,
+      "F2c_structural": 118,
+      "F2c_unsupported": 66,
+      "F2_pooled_structural": 300,
+      "F2_pooled_unsupported": 181
+    },
+    "development_all": {
+      "N_correct": 372,
+      "N_total": 372,
+      "F1_structural": 372,
+      "F1_unsupported": 208,
+      "F2a_structural": 367,
+      "F2a_unsupported": 208,
+      "F2b_structural": 109,
+      "F2b_unsupported": 63,
+      "F2c_structural": 367,
+      "F2c_unsupported": 190,
+      "F2_pooled_structural": 843,
+      "F2_pooled_unsupported": 461
+    },
+    "calibration": {
+      "N_correct": 132,
+      "N_total": 132,
+      "F1_structural": 132,
+      "F1_unsupported": 64,
+      "F2a_structural": 132,
+      "F2a_unsupported": 64,
+      "F2b_structural": 54,
+      "F2b_unsupported": 28,
+      "F2c_structural": 132,
+      "F2c_unsupported": 64,
+      "F2_pooled_structural": 318,
+      "F2_pooled_unsupported": 156
+    },
+    "selection (development + calibration)": {
+      "N_correct": 504,
+      "N_total": 504,
+      "F1_structural": 504,
+      "F1_unsupported": 272,
+      "F2a_structural": 499,
+      "F2a_unsupported": 272,
+      "F2b_structural": 163,
+      "F2b_unsupported": 91,
+      "F2c_structural": 499,
+      "F2c_unsupported": 254,
+      "F2_pooled_structural": 1161,
+      "F2_pooled_unsupported": 617
+    },
+    "heldout": {
+      "N_correct": 96,
+      "N_total": 96,
+      "F1_structural": 96,
+      "F1_unsupported": 50,
+      "F2a_structural": 96,
+      "F2a_unsupported": 50,
+      "F2b_structural": 24,
+      "F2b_unsupported": 16,
+      "F2c_structural": 96,
+      "F2c_unsupported": 48,
+      "F2_pooled_structural": 216,
+      "F2_pooled_unsupported": 114
+    },
+    "all": {
+      "N_correct": 600,
+      "N_total": 600,
+      "F1_structural": 600,
+      "F1_unsupported": 322,
+      "F2a_structural": 595,
+      "F2a_unsupported": 322,
+      "F2b_structural": 187,
+      "F2b_unsupported": 107,
+      "F2c_structural": 595,
+      "F2c_unsupported": 302,
+      "F2_pooled_structural": 1377,
+      "F2_pooled_unsupported": 731
+    }
+  },
+  "selective_recovery_threshold": 0.9142857142857143,
+  "deterministic_selection_retention": 0.9880952380952381,
+  "headline_frozen_thresholds": {
+    "reject_all": {
+      "threshold": null,
+      "source": "n/a"
+    },
+    "deterministic_nonempty": {
+      "threshold": 1.0,
+      "source": "V1/V2 rule: every query group non-empty"
+    },
+    "frozen_v1": {
+      "threshold": 1.0,
+      "source": "frec_lower >= 1.0"
+    },
+    "flat_mean_availability": {
+      "threshold": 0.75,
+      "source": "evaluate_frec_v1_joint.py FLAT_THRESHOLD"
+    },
+    "selective_recovery": {
+      "threshold": 0.9142857142857143,
+      "source": "selected_thresholds.json relaxed"
+    },
+    "v3_claim_frechet_lower": {
+      "threshold": 0.75,
+      "source": "run_frec_v3_pilot.py FIXED_THRESHOLD"
+    },
+    "direct_max_support": {
+      "threshold": 0.5,
+      "source": "V2 multi-hop dev-selected, target coverage 0.5"
+    },
+    "independence_and": {
+      "threshold": 8.70639450879876e-05,
+      "source": "V2 multi-hop dev-selected, target coverage 0.5"
+    },
+    "frechet_and_lower": {
+      "threshold": 0.05882352941176472,
+      "source": "V2 multi-hop dev-selected, target coverage 0.5"
+    },
+    "frechet_and_upper": {
+      "threshold": 0.05263157894736842,
+      "source": "V2 multi-hop dev-selected, target coverage 0.5"
+    }
+  },
+  "runtime_seconds_total": {
+    "v1_seconds": 1.1812821007915772,
+    "v2_seconds": 2.1495741003891453,
+    "v3_seconds": 1.2635206991108134
+  },
+  "trajectories_scored": 2592
+}

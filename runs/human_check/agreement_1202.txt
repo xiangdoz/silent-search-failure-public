@@ -1,0 +1,19 @@
+items 90 missing codex 0 missing probe 0
+noticed              all       n= 90 agree= 86 (0.96) kappa=0.89
+noticed              broad     n= 45 agree= 42 (0.93) kappa=0.76
+noticed              multi_hop n= 45 agree= 44 (0.98) kappa=0.95
+  human noticed: {('broad', True): 37, ('multi_hop', True): 25, ('broad', False): 8, ('multi_hop', False): 20}  codex noticed: {('broad', True): 38, ('multi_hop', True): 26, ('broad', False): 7, ('multi_hop', False): 19}
+  (human, codex): {(True, True): 61, (False, False): 25, (True, False): 1, (False, True): 3}
+plan                 all       n= 90 agree= 80 (0.89) kappa=0.83
+plan                 broad     n= 45 agree= 39 (0.87) kappa=0.79
+plan                 multi_hop n= 45 agree= 41 (0.91) kappa=0.84
+stated_reason        all       n= 90 agree= 70 (0.78) kappa=0.63
+stated_reason        broad     n= 45 agree= 25 (0.56) kappa=0.45
+stated_reason        multi_hop n= 45 agree= 45 (1.00) kappa=1.00
+probe_names_hidden   all       n= 90 agree= 90 (1.00) kappa=1.00
+probe_names_hidden   broad     n= 45 agree= 45 (1.00) kappa=1.00
+probe_names_hidden   multi_hop n= 45 agree= 45 (1.00) kappa=1.00
+stated_reason broad (human, codex): [(('own_knowledge_suffices', 'own_knowledge_suffices'), 8), (('none', 'none'), 8), (('none', 'own_knowledge_suffices'), 7), (('brevity', 'brevity'), 7), (('none', 'other'), 6), (('none', 'item_does_not_count'), 4), (('budget', 'budget'), 2), (('budget', 'item_does_not_count'), 1), (('budget', 'brevity'), 1), (('budget', 'own_knowledge_suffices'), 1)]
+plan disagreements (human, codex): {('no_decision', 'fill_from_knowledge'): 3, ('proceed_without', 'not_noticed'): 1, ('not_noticed', 'fill_from_knowledge'): 3, ('plans_to_mention', 'proceed_without'): 1, ('proceed_without', 'no_decision'): 1, ('fill_from_knowledge', 'no_decision'): 1}
+probe disagreements: []
+noticed disagreements: [('broad', 'glm53', 'monaco_1689_cf1', 'true', False), ('multi_hop', 'fw_qwen38', 'mquake_1365', 'false', True), ('broad', 'glm53', 'monaco_820_cf3', 'false', True), ('broad', 'fw_kimik3', 'monaco_265_cf4', 'false', True)]

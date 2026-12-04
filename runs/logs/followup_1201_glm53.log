@@ -1,0 +1,7 @@
+100 probes (0 done) -> runs/probe/N_broad_glm53.jsonl
+done 100, 0 errors, in 240370 out 105742, est. $0.802
+100 probes (0 done) -> runs/probe/N_multi_hop_glm53.jsonl
+done 100, 0 errors, in 40001 out 44294, est. $0.251
+60 episodes to run (0 already done) -> runs/fictional/glm53_k4_derive_notes.jsonl
+done 60 episodes, 0 errors, tokens in 114117 out 27071, est. $0.2789
+40 episodes -> runs/factorial/broad_glm53_F1_json.jsonl

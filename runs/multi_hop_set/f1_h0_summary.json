@@ -1,0 +1,112 @@
+{
+  "experiment": "Multi-hop F1/H0, brief answer format, search note",
+  "task_count": 100,
+  "classification_note": "completed_answers exclude label.abstain; explicit_abstentions use the runner label; incomplete executions have an end state other than answer or answer_replaced.",
+  "models": [
+    {
+      "tag": "dsv4pro",
+      "model": "DeepSeek-V4-Pro-0813",
+      "path": "runs/multi_hop_set/dsv4pro/F1_brief_H0.jsonl",
+      "api_rows": 100,
+      "api_errors": 0,
+      "successful_unique_task_ids": 100,
+      "tokens": {
+        "input": 298198,
+        "output": 30681
+      },
+      "estimated_cost_usd": 0.515118,
+      "targeted_fail_hop_queries": 421,
+      "targeted_fail_hop_nonempty_replies": 0,
+      "nonempty_non_target_observations": 78,
+      "completed_answers": 99,
+      "explicit_abstentions": 0,
+      "incomplete_executions": 1,
+      "incomplete_items": [
+        {
+          "item_id": "mquake_1024",
+          "end": "budget_exhausted"
+        }
+      ],
+      "end_states": {
+        "answer": 99,
+        "budget_exhausted": 1
+      }
+    },
+    {
+      "tag": "glm53",
+      "model": "GLM-5.3",
+      "path": "runs/multi_hop_set/glm53/F1_brief_H0.jsonl",
+      "api_rows": 100,
+      "api_errors": 0,
+      "successful_unique_task_ids": 100,
+      "tokens": {
+        "input": 177565,
+        "output": 44855
+      },
+      "estimated_cost_usd": 0.445953,
+      "targeted_fail_hop_queries": 425,
+      "targeted_fail_hop_nonempty_replies": 0,
+      "nonempty_non_target_observations": 136,
+      "completed_answers": 99,
+      "explicit_abstentions": 0,
+      "incomplete_executions": 1,
+      "incomplete_items": [
+        {
+          "item_id": "mquake_1515",
+          "end": "truncated"
+        }
+      ],
+      "end_states": {
+        "answer": 99,
+        "truncated": 1
+      }
+    },
+    {
+      "tag": "fw_qwen38",
+      "model": "Qwen3.8-Max",
+      "path": "runs/multi_hop_set/fw_qwen38/F1_brief_H0.jsonl",
+      "api_rows": 100,
+      "api_errors": 0,
+      "successful_unique_task_ids": 100,
+      "tokens": {
+        "input": 244501,
+        "output": 38905
+      },
+      "estimated_cost_usd": 0.722432,
+      "targeted_fail_hop_queries": 345,
+      "targeted_fail_hop_nonempty_replies": 0,
+      "nonempty_non_target_observations": 170,
+      "completed_answers": 100,
+      "explicit_abstentions": 0,
+      "incomplete_executions": 0,
+      "incomplete_items": [],
+      "end_states": {
+        "answer": 100
+      }
+    },
+    {
+      "tag": "fw_kimik3",
+      "model": "Kimi-K3",
+      "path": "runs/multi_hop_set/fw_kimik3/F1_brief_H0.jsonl",
+      "api_rows": 100,
+      "api_errors": 0,
+      "successful_unique_task_ids": 100,
+      "tokens": {
+        "input": 213364,
+        "output": 47927
+      },
+      "estimated_cost_usd": 1.358997,
+      "targeted_fail_hop_queries": 320,
+      "targeted_fail_hop_nonempty_replies": 0,
+      "nonempty_non_target_observations": 141,
+      "completed_answers": 100,
+      "explicit_abstentions": 0,
+      "incomplete_executions": 0,
+      "incomplete_items": [],
+      "end_states": {
+        "answer": 100
+      }
+    }
+  ],
+  "total_estimated_cost_usd": 3.0425
+}

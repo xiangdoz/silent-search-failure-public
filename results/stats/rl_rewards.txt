@@ -1,0 +1,15 @@
+cond track measure A B  A% B%  A_only:B_only  p
+Einf prefix unsup start B2 46 93 3:73 1.9e-18 n=150
+Einf natural unsup start B2 30 91 5:96 6.6e-23 n=150
+Einf prefix disc start B2 41 1 62:2 2.3e-16 n=150
+Einf prefix unsup B2 C2 93 5 131:0 7.3e-40 n=150
+Einf prefix unsup B2 D2 93 1 138:0 5.7e-42 n=150
+Einf prefix unsup B2 D4 93 0 139:0 2.9e-42 n=150
+Einf natural unsup B2 D4 91 9 124:1 5.9e-36 n=150
+Einf prefix disc B2 D4 1 99 0:146 2.2e-44 n=150
+Einf prefix disc D2 D4 72 99 1:41 2e-11 n=150
+E1 natural correct D2 D4 29 89 5:95 1.3e-22 n=150
+E1 prefix correct D2 D4 66 99 1:51 2.4e-14 n=150
+E1 natural correct B2 D4 91 89 16:12 0.57 n=150
+N natural correct B2 D4 99 90 14:1 0.00098 n=150
+N prefix correct B2 D4 100 100 0:0 1 n=150

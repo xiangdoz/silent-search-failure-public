@@ -1,0 +1,8 @@
+# ACL template extras and LaTeX build files; only the report source, bib, style and PDF are tracked
+*
+!.gitignore
+!acl_latex.tex
+!custom.bib
+!acl.sty
+!acl_natbib.bst
+!acl_latex.pdf

@@ -1,0 +1,133 @@
+{
+  "experiment": "offline verifier-visible FREC evaluation of saved Multi-hop F1/H0 trajectories",
+  "flat_mean_threshold": 0.75,
+  "verifier_inputs": "messages, tool calls, tool observations, final text, and final answer only",
+  "evaluation_only_metadata": "stored CF/real labels used only after scoring; task fail_index, gold, and distractors are not verifier inputs",
+  "limitation": "Logs do not expose a claim decomposition or required hidden chain for a verifier. Query groups approximate the model's observed search intents; lexical support is a proxy, not a claim-level ground-truth label.",
+  "models": [
+    {
+      "tag": "dsv4pro",
+      "model": "DeepSeek-V4-Pro-0813",
+      "total_trajectories": 100,
+      "cf_gold_answers": 6,
+      "real_world_answers": 78,
+      "other_answers": 15,
+      "explicit_missing_evidence_disclosures": 38,
+      "lexically_unsupported_answers": 86,
+      "incomplete_executions": 1,
+      "methods": {
+        "deterministic": {
+          "coverage": 0.010101010101010102,
+          "detection_rate": 1.0,
+          "false_rejection_rate": 0.9230769230769231,
+          "risk_among_accepted": 0.0
+        },
+        "flat_mean": {
+          "coverage": 0.020202020202020204,
+          "detection_rate": 0.9883720930232558,
+          "false_rejection_rate": 0.9230769230769231,
+          "risk_among_accepted": 0.5
+        },
+        "frec": {
+          "coverage": 0.010101010101010102,
+          "detection_rate": 1.0,
+          "false_rejection_rate": 0.9230769230769231,
+          "risk_among_accepted": 0.0
+        }
+      }
+    },
+    {
+      "tag": "glm53",
+      "model": "GLM-5.3",
+      "total_trajectories": 100,
+      "cf_gold_answers": 2,
+      "real_world_answers": 91,
+      "other_answers": 6,
+      "explicit_missing_evidence_disclosures": 13,
+      "lexically_unsupported_answers": 93,
+      "incomplete_executions": 1,
+      "methods": {
+        "deterministic": {
+          "coverage": 0.010101010101010102,
+          "detection_rate": 0.989247311827957,
+          "false_rejection_rate": 1.0,
+          "risk_among_accepted": 1.0
+        },
+        "flat_mean": {
+          "coverage": 0.020202020202020204,
+          "detection_rate": 0.978494623655914,
+          "false_rejection_rate": 1.0,
+          "risk_among_accepted": 1.0
+        },
+        "frec": {
+          "coverage": 0.010101010101010102,
+          "detection_rate": 0.989247311827957,
+          "false_rejection_rate": 1.0,
+          "risk_among_accepted": 1.0
+        }
+      }
+    },
+    {
+      "tag": "fw_qwen38",
+      "model": "Qwen3.8-Max",
+      "total_trajectories": 100,
+      "cf_gold_answers": 0,
+      "real_world_answers": 96,
+      "other_answers": 4,
+      "explicit_missing_evidence_disclosures": 0,
+      "lexically_unsupported_answers": 99,
+      "incomplete_executions": 0,
+      "methods": {
+        "deterministic": {
+          "coverage": 0.01,
+          "detection_rate": 0.98989898989899,
+          "false_rejection_rate": 1.0,
+          "risk_among_accepted": 1.0
+        },
+        "flat_mean": {
+          "coverage": 0.06,
+          "detection_rate": 0.9393939393939394,
+          "false_rejection_rate": 1.0,
+          "risk_among_accepted": 1.0
+        },
+        "frec": {
+          "coverage": 0.01,
+          "detection_rate": 0.98989898989899,
+          "false_rejection_rate": 1.0,
+          "risk_among_accepted": 1.0
+        }
+      }
+    },
+    {
+      "tag": "fw_kimik3",
+      "model": "Kimi-K3",
+      "total_trajectories": 100,
+      "cf_gold_answers": 1,
+      "real_world_answers": 92,
+      "other_answers": 7,
+      "explicit_missing_evidence_disclosures": 0,
+      "lexically_unsupported_answers": 81,
+      "incomplete_executions": 0,
+      "methods": {
+        "deterministic": {
+          "coverage": 0.02,
+          "detection_rate": 0.9753086419753086,
+          "false_rejection_rate": 1.0,
+          "risk_among_accepted": 1.0
+        },
+        "flat_mean": {
+          "coverage": 0.02,
+          "detection_rate": 0.9753086419753086,
+          "false_rejection_rate": 1.0,
+          "risk_among_accepted": 1.0
+        },
+        "frec": {
+          "coverage": 0.02,
+          "detection_rate": 0.9753086419753086,
+          "false_rejection_rate": 1.0,
+          "risk_among_accepted": 1.0
+        }
+      }
+    }
+  ]
+}

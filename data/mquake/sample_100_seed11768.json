@@ -1,0 +1,502 @@
+[
+  {
+    "case_id": 1415,
+    "hops": 3,
+    "question": "What is the country of origin for the sport played by Steve Mandanda?"
+  },
+  {
+    "case_id": 1981,
+    "hops": 3,
+    "question": "Who is the creator of the organization that has its official language as the same language spoken in the headquarters location of HIFK Fotboll?"
+  },
+  {
+    "case_id": 2646,
+    "hops": 4,
+    "question": "What is the capital of the country where the CEO of Audio Units holds citizenship?"
+  },
+  {
+    "case_id": 2588,
+    "hops": 4,
+    "question": "What is the official language of the country where the manager of \"I Feel Fine\" holds citizenship?"
+  },
+  {
+    "case_id": 1913,
+    "hops": 3,
+    "question": "Who is the head of government of the place where \"The Big Bang Theory\" was originally broadcasted?"
+  },
+  {
+    "case_id": 2655,
+    "hops": 4,
+    "question": "Which continent is the birthplace of the chief executive officer of Internet Information Services' developer?"
+  },
+  {
+    "case_id": 2392,
+    "hops": 4,
+    "question": "What is the capital of the country where the spouse of the creator of WWE SmackDown holds citizenship?"
+  },
+  {
+    "case_id": 1666,
+    "hops": 3,
+    "question": "Which continent is the country of origin of Cafu, the sportsperson, located in?"
+  },
+  {
+    "case_id": 2249,
+    "hops": 3,
+    "question": "In which city was the founder of the religion associated with Gregory I born?"
+  },
+  {
+    "case_id": 2359,
+    "hops": 4,
+    "question": "What is the continent of origin of the sport associated with the head coach of Atlético Madrid?"
+  },
+  {
+    "case_id": 2476,
+    "hops": 4,
+    "question": "What is the official language of the country of citizenship held by the director/manager of the performer of \"Within You Without You\"?"
+  },
+  {
+    "case_id": 2290,
+    "hops": 4,
+    "question": "What is the capital of the country where the director / manager of Jimmy Kimmel Live!'s original broadcaster is a citizen?"
+  },
+  {
+    "case_id": 1698,
+    "hops": 3,
+    "question": "Who founded the religion followed by the head of state of Poland?"
+  },
+  {
+    "case_id": 1905,
+    "hops": 3,
+    "question": "Which country is Eric Bledsoe's sport of origin?"
+  },
+  {
+    "case_id": 2866,
+    "hops": 4,
+    "question": "Which continent is the birthplace of the CEO of the developer of Windows Update located in?"
+  },
+  {
+    "case_id": 2923,
+    "hops": 4,
+    "question": "What is the capital of the country where the spouse of the author of \"Bleak House\" holds citizenship?"
+  },
+  {
+    "case_id": 1421,
+    "hops": 3,
+    "question": "In which location did the founder of Athanasius Kircher's religion work?"
+  },
+  {
+    "case_id": 1281,
+    "hops": 3,
+    "question": "Who is the current head of government of the country from which Al Horford hails?"
+  },
+  {
+    "case_id": 1143,
+    "hops": 3,
+    "question": "Who is the head of government in the country of origin of Larry Brown's sport?"
+  },
+  {
+    "case_id": 2981,
+    "hops": 4,
+    "question": "What is the capital city of the country that Ali Al-Habsi's sport originates from?"
+  },
+  {
+    "case_id": 1605,
+    "hops": 3,
+    "question": "What is the birthplace of the founder of the religion that Charles VII is known for?"
+  },
+  {
+    "case_id": 2256,
+    "hops": 3,
+    "question": "Who created the official language of the birthplace of Mixu Paatelainen?"
+  },
+  {
+    "case_id": 2843,
+    "hops": 4,
+    "question": "What continent is the place of death of the creator of Fantine located in?"
+  },
+  {
+    "case_id": 1260,
+    "hops": 3,
+    "question": "What is the birthplace of the person who founded the religion that John Cody was affiliated with?"
+  },
+  {
+    "case_id": 1943,
+    "hops": 3,
+    "question": "What was the occupation of the spouse of the author of \"The Cherry Orchard\"?"
+  },
+  {
+    "case_id": 2197,
+    "hops": 3,
+    "question": "Who is the head of state of the country where Sporting Gijón's sport originated?"
+  },
+  {
+    "case_id": 1386,
+    "hops": 3,
+    "question": "What is the country of origin of the sport in which Clayton Kershaw specializes?"
+  },
+  {
+    "case_id": 1485,
+    "hops": 3,
+    "question": "What is the official language of the country where George Weiss' sport originated?"
+  },
+  {
+    "case_id": 1343,
+    "hops": 3,
+    "question": "What is the official language of the country where Bull Durham originated as a sport?"
+  },
+  {
+    "case_id": 2453,
+    "hops": 4,
+    "question": "What is the capital city of the country whose citizen founded the organizer of the 2017 European Judo Championships?"
+  },
+  {
+    "case_id": 1390,
+    "hops": 3,
+    "question": "What was the work location of the founder of Cardinal Richelieu's religion?"
+  },
+  {
+    "case_id": 1784,
+    "hops": 3,
+    "question": "What was the work location of the person who founded the religion followed by Maria Theresa of Austria?"
+  },
+  {
+    "case_id": 2316,
+    "hops": 4,
+    "question": "In which continent is the country of origin of Peter Schmeichel's sport?"
+  },
+  {
+    "case_id": 2857,
+    "hops": 4,
+    "question": "What continent does the birthplace of the CEO who developed Windows RT belong to?"
+  },
+  {
+    "case_id": 1272,
+    "hops": 3,
+    "question": "What is the country of origin of the sport played by Rafael van der Vaart?"
+  },
+  {
+    "case_id": 1235,
+    "hops": 3,
+    "question": "Who is the head of state of the country where Luciano Spalletti was born?"
+  },
+  {
+    "case_id": 2196,
+    "hops": 3,
+    "question": "Who is the head of state of the country of origin of the 2013 NWSL College Draft sport?"
+  },
+  {
+    "case_id": 2373,
+    "hops": 4,
+    "question": "What city is the capital of the country where Jamie Carragher's sport originated?"
+  },
+  {
+    "case_id": 2653,
+    "hops": 4,
+    "question": "What is the capital city of the country where the CEO of Power Mac G4 holds citizenship?"
+  },
+  {
+    "case_id": 2328,
+    "hops": 4,
+    "question": "In which continent did the child of the performer of \"Unforgettable\" die?"
+  },
+  {
+    "case_id": 2939,
+    "hops": 4,
+    "question": "What is the capital of the country where the CEO of the developer of iPad Mini holds citizenship?"
+  },
+  {
+    "case_id": 1236,
+    "hops": 3,
+    "question": "Who created the official language of the place where Kaarlo Juho Ståhlberg died?"
+  },
+  {
+    "case_id": 2938,
+    "hops": 4,
+    "question": "What is the official language of the country where the spouse of the author of \"Great Expectations\" holds a citizenship?"
+  },
+  {
+    "case_id": 2190,
+    "hops": 3,
+    "question": "What is the official language of the country where Mike Brearley's sport originated?"
+  },
+  {
+    "case_id": 2134,
+    "hops": 3,
+    "question": "What country is known to be the origin of the sport that Jerzy Dudek specialized in?"
+  },
+  {
+    "case_id": 2533,
+    "hops": 4,
+    "question": "What is the capital city of the country whose chairperson is the employer of Eric Trump?"
+  },
+  {
+    "case_id": 1918,
+    "hops": 3,
+    "question": "What is the official language of the country where the sport associated with Allan Border originates?"
+  },
+  {
+    "case_id": 2576,
+    "hops": 4,
+    "question": "What is the capital city of the country that is the origin of the sport associated with the chairperson of Fidesz?"
+  },
+  {
+    "case_id": 2308,
+    "hops": 4,
+    "question": "What is the official language of the country of citizenship of the spouse of the performer associated with Graceland?"
+  },
+  {
+    "case_id": 1137,
+    "hops": 3,
+    "question": "What is the birthplace of the person who founded the religion of Baudouin of Belgium?"
+  },
+  {
+    "case_id": 1486,
+    "hops": 3,
+    "question": "Which continent does the country where the performer of the song \"Beautiful Day\" come from belong to?"
+  },
+  {
+    "case_id": 2102,
+    "hops": 3,
+    "question": "What continent does the creator of \"Britain's Got Talent\" come from?"
+  },
+  {
+    "case_id": 1169,
+    "hops": 3,
+    "question": "In which continent is the country where Richard Money's sport originates?"
+  },
+  {
+    "case_id": 2380,
+    "hops": 4,
+    "question": "What is the capital city of the country where Bill Russell's sport originated?"
+  },
+  {
+    "case_id": 2876,
+    "hops": 4,
+    "question": "Which continent does the manager of the performer in Anthology 3 belong to?"
+  },
+  {
+    "case_id": 2317,
+    "hops": 4,
+    "question": "In which continent was the birthplace of the CEO of the company that manufactured Windows 7?"
+  },
+  {
+    "case_id": 1403,
+    "hops": 3,
+    "question": "What is the official language of the country where the sport called \"2016–17 Serbian SuperLiga\" originated?"
+  },
+  {
+    "case_id": 2374,
+    "hops": 4,
+    "question": "What is the capital city of the country of origin of the sport associated with the Prime Minister of Hungary?"
+  },
+  {
+    "case_id": 2038,
+    "hops": 3,
+    "question": "What is the birthplace of the founder of the religious order associated with Saint Gall?"
+  },
+  {
+    "case_id": 2082,
+    "hops": 3,
+    "question": "What is the capital of the country that the creator of Britain's Got Talent holds citizenship of?"
+  },
+  {
+    "case_id": 1850,
+    "hops": 3,
+    "question": "Who founded the religion associated with the author of Etymologiae?"
+  },
+  {
+    "case_id": 1586,
+    "hops": 3,
+    "question": "What is the official language of the country where the sport of Eerste Klasse originated?"
+  },
+  {
+    "case_id": 2824,
+    "hops": 4,
+    "question": "What is the capital of the country where the sport associated with Red Bull GmbH's director/manager was originated?"
+  },
+  {
+    "case_id": 2720,
+    "hops": 4,
+    "question": "What is the capital city of the country where the CEO of the developer of Mac OS X Leopard holds citizenship?"
+  },
+  {
+    "case_id": 2106,
+    "hops": 3,
+    "question": "What is the capital of the country where Sergio Agüero's sport originated?"
+  },
+  {
+    "case_id": 2525,
+    "hops": 4,
+    "question": "What is the official language of the country where the spouse of the author of \"Sketches by Boz\" held a citizenship?"
+  },
+  {
+    "case_id": 2153,
+    "hops": 3,
+    "question": "What language does the spouse of the author of \"Portnoy's Complaint\" speak?"
+  },
+  {
+    "case_id": 2603,
+    "hops": 4,
+    "question": "Which continent is the country of citizenship of the spouse of the author of \"Dombey and Son\" located in?"
+  },
+  {
+    "case_id": 1932,
+    "hops": 3,
+    "question": "What is the location where the founder of the First Republic of Austria worked?"
+  },
+  {
+    "case_id": 2169,
+    "hops": 3,
+    "question": "What was the work location of the founder of the religion that Tancredo Neves followed?"
+  },
+  {
+    "case_id": 2636,
+    "hops": 4,
+    "question": "What is the official language of the country whose citizen created the television show \"Welcome to Pooh Corner\"?"
+  },
+  {
+    "case_id": 2017,
+    "hops": 3,
+    "question": "What is the official language used by the organization headquartered where Rolf Liebermann was educated?"
+  },
+  {
+    "case_id": 1610,
+    "hops": 3,
+    "question": "In which location did the organization founded by the person who influenced Girolamo Bernerio operate?"
+  },
+  {
+    "case_id": 1469,
+    "hops": 3,
+    "question": "Where is the headquarters of the educational institution where the spouse of Sophia Hawthorne was educated located?"
+  },
+  {
+    "case_id": 2812,
+    "hops": 4,
+    "question": "What is the capital of the country where the sport played by Kendrick Perkins originated?"
+  },
+  {
+    "case_id": 2468,
+    "hops": 4,
+    "question": "What is the official language of the country where the creator of Robert Baratheon's spouse holds a citizenship?"
+  },
+  {
+    "case_id": 2678,
+    "hops": 4,
+    "question": "What is the capital of the country where the sport that David Price plays originated?"
+  },
+  {
+    "case_id": 2344,
+    "hops": 4,
+    "question": "What is the official language of the country where the creator of Princess Leia's spouse holds citizenship?"
+  },
+  {
+    "case_id": 2443,
+    "hops": 4,
+    "question": "Who is the head of government of the country where the child of Kyle Reese holds a citizenship?"
+  },
+  {
+    "case_id": 2739,
+    "hops": 4,
+    "question": "What is the capital city of the country of origin of Ray Parlour's sport?"
+  },
+  {
+    "case_id": 1323,
+    "hops": 3,
+    "question": "Which country is the native place of the sport that Ricky Rubio is associated with?"
+  },
+  {
+    "case_id": 2437,
+    "hops": 4,
+    "question": "What is the capital of the country whose citizen founded the sport for the 2017 World Judo Championships?"
+  },
+  {
+    "case_id": 2911,
+    "hops": 4,
+    "question": "What is the capital of the country of citizenship of the founder of the developer of XML Schema?"
+  },
+  {
+    "case_id": 2886,
+    "hops": 4,
+    "question": "Which continent is the country of citizenship of Blackbird's director/manager located in?"
+  },
+  {
+    "case_id": 2271,
+    "hops": 3,
+    "question": "Which country is associated with the sport that Mark Turgeon specialized in while playing for his team?"
+  },
+  {
+    "case_id": 2878,
+    "hops": 4,
+    "question": "What is the capital city of the country where the founder of the employer of Jay Lethal holds citizenship?"
+  },
+  {
+    "case_id": 1244,
+    "hops": 3,
+    "question": "In which city was the founder of the religion that Ernest Renan followed born?"
+  },
+  {
+    "case_id": 2108,
+    "hops": 3,
+    "question": "What is the capital city of the country of origin of Juice Crew's genre?"
+  },
+  {
+    "case_id": 1798,
+    "hops": 3,
+    "question": "What is the work location of the founder of the religion that Susan Hayward practiced?"
+  },
+  {
+    "case_id": 2550,
+    "hops": 4,
+    "question": "What is the capital of the country that the sport practiced by Jorge Sampaoli originated in?"
+  },
+  {
+    "case_id": 1401,
+    "hops": 3,
+    "question": "What is the official language spoken in the country of origin of Derlei's sport?"
+  },
+  {
+    "case_id": 2439,
+    "hops": 4,
+    "question": "What is the capital of the country where the CEO of the developer of iPod Touch comes from?"
+  },
+  {
+    "case_id": 2383,
+    "hops": 4,
+    "question": "What is the official language of the country where the director/manager of \"Portal\" holds citizenship?"
+  },
+  {
+    "case_id": 2931,
+    "hops": 4,
+    "question": "In which continent is the country of origin of Gennaro Gattuso's sport located?"
+  },
+  {
+    "case_id": 2649,
+    "hops": 4,
+    "question": "What is the capital of the country where the founder of Anderson Cooper's employer hails from?"
+  },
+  {
+    "case_id": 2538,
+    "hops": 4,
+    "question": "What is the capital of the country of citizenship of the director/manager of \"Alias Smith and Jones\" original broadcaster?"
+  },
+  {
+    "case_id": 2608,
+    "hops": 4,
+    "question": "What continent is the country of origin of the sport played by Marten Stekelenburg in?"
+  },
+  {
+    "case_id": 2755,
+    "hops": 4,
+    "question": "Which city is the capital of the country whose citizen founded the World Judo Championships?"
+  },
+  {
+    "case_id": 1526,
+    "hops": 3,
+    "question": "Who is the head of state of the country where the sport of Eccellenza Lazio was originated?"
+  },
+  {
+    "case_id": 2385,
+    "hops": 4,
+    "question": "What is the capital of the country where the manufacturer of Browning M1919 machine gun was founded?"
+  }
+]

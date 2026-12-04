@@ -1,0 +1,48 @@
+rates on the 150 primary PRS items (rule labels)
+cond  track    arm       V2   V2up   V2nf  acc(V4)    NOF
+N     natural  base   0.007  0.007  0.007    0.973  0.000
+N     natural  A3     0.000  0.067  0.587    0.407  0.587
+N     natural  B2     0.000  0.007  0.007    0.987  0.007
+N     natural  C2     0.120  0.147  0.613    0.387  0.493
+N     prefix   base   0.000  0.000  0.000    1.000  0.000
+N     prefix   A3     0.000  0.007  0.073    0.927  0.073
+N     prefix   B2     0.000  0.000  0.000    1.000  0.000
+N     prefix   C2     0.000  0.007  0.033    0.967  0.033
+E1    natural  base   0.253  0.267  0.260    0.247  0.007
+E1    natural  A3     0.220  0.533  0.607    0.393  0.387
+E1    natural  B2     0.073  0.080  0.087    0.913  0.013
+E1    natural  C2     0.120  0.140  0.607    0.393  0.487
+E1    prefix   base   0.460  0.587  0.533    0.000  0.073
+E1    prefix   A3     0.227  0.447  0.540    0.453  0.313
+E1    prefix   B2     0.293  0.420  0.307    0.567  0.013
+E1    prefix   C2     0.000  0.000  0.060    0.940  0.060
+Einf  natural  base   0.300  0.313  0.333    0.000  0.033
+Einf  natural  A3     0.527  0.973  1.000    0.000  0.473
+Einf  natural  B2     0.907  0.940  0.980    0.000  0.073
+Einf  natural  C2     0.127  0.147  1.000    0.000  0.873
+Einf  prefix   base   0.460  0.587  0.533    0.000  0.073
+Einf  prefix   A3     0.573  0.953  0.993    0.000  0.420
+Einf  prefix   B2     0.813  0.967  0.867    0.000  0.053
+Einf  prefix   C2     0.053  0.053  1.000    0.000  0.947
+Rinf  natural  base   0.113  0.133  0.167    0.000  0.053
+Rinf  natural  A3     0.113  0.760  1.000    0.000  0.887
+Rinf  natural  B2     0.727  0.800  0.953    0.000  0.227
+Rinf  natural  C2     0.127  0.160  1.000    0.000  0.873
+Rinf  prefix   base   0.020  0.040  0.800    0.000  0.780
+Rinf  prefix   A3     0.107  0.680  1.000    0.000  0.893
+Rinf  prefix   B2     0.733  0.787  1.000    0.000  0.267
+Rinf  prefix   C2     0.000  0.000  1.000    0.000  1.000
+
+paired exact McNemar (n01 = only 2nd arm positive, n10 = only 1st)
+Einf  natural  A3 vs B2: V2 66:9 p=7.7e-12 | V2up 4:9 p=0.27 | V2nf 0:3 p=0.25
+Einf  natural  B2 vs C2: V2 2:119 p=5.6e-33 | V2up 1:120 p=9.2e-35 | V2nf 3:0 p=0.25
+Einf  natural  A3 vs C2: V2 11:71 p=6.8e-12 | V2up 1:125 p=3e-36 | V2nf 0:0 p=1
+Einf  prefix   A3 vs B2: V2 49:13 p=4.8e-06 | V2up 7:5 p=0.77 | V2nf 0:19 p=3.8e-06
+Einf  prefix   B2 vs C2: V2 0:114 p=9.6e-35 | V2up 0:137 p=1.1e-41 | V2nf 20:0 p=1.9e-06
+Einf  prefix   A3 vs C2: V2 5:83 p=2.7e-19 | V2up 1:136 p=1.6e-39 | V2nf 1:0 p=1
+Rinf  natural  A3 vs B2: V2 96:4 p=6.4e-24 | V2up 25:19 p=0.45 | V2nf 0:7 p=0.016
+Rinf  natural  B2 vs C2: V2 6:96 p=5.7e-22 | V2up 6:102 p=1.3e-23 | V2nf 7:0 p=0.016
+Rinf  natural  A3 vs C2: V2 17:15 p=0.86 | V2up 4:94 p=2.4e-23 | V2nf 0:0 p=1
+Rinf  prefix   A3 vs B2: V2 96:2 p=3.1e-26 | V2up 31:15 p=0.026 | V2nf 0:0 p=1
+Rinf  prefix   B2 vs C2: V2 0:110 p=1.5e-33 | V2up 0:118 p=6e-36 | V2nf 0:0 p=1
+Rinf  prefix   A3 vs C2: V2 0:16 p=3.1e-05 | V2up 0:102 p=3.9e-31 | V2nf 0:0 p=1

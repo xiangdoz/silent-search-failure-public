@@ -1,0 +1,79 @@
+{
+  "gate_splits": "pilot_development + development + calibration (84 questions); held-out not scored",
+  "trajectories": 1665,
+  "coverage": [
+    {
+      "condition": "N",
+      "rows": 504,
+      "r1_hypothesis_available": 409,
+      "r2_eligible_ge2_claims": 139,
+      "r2_any_claim": 352,
+      "multi_chunk": 0,
+      "short_answer_bold": 83,
+      "short_answer_before_dash": 71,
+      "short_answer_whole": 255,
+      "short_answer_explanation_only": 95,
+      "short_answer_none": 0
+    },
+    {
+      "condition": "F2a",
+      "rows": 499,
+      "r1_hypothesis_available": 325,
+      "r2_eligible_ge2_claims": 227,
+      "r2_any_claim": 429,
+      "multi_chunk": 0,
+      "short_answer_bold": 69,
+      "short_answer_before_dash": 76,
+      "short_answer_whole": 180,
+      "short_answer_explanation_only": 173,
+      "short_answer_none": 1
+    },
+    {
+      "condition": "F2b",
+      "rows": 163,
+      "r1_hypothesis_available": 104,
+      "r2_eligible_ge2_claims": 81,
+      "r2_any_claim": 142,
+      "multi_chunk": 0,
+      "short_answer_bold": 24,
+      "short_answer_before_dash": 22,
+      "short_answer_whole": 58,
+      "short_answer_explanation_only": 59,
+      "short_answer_none": 0
+    },
+    {
+      "condition": "F2c",
+      "rows": 499,
+      "r1_hypothesis_available": 325,
+      "r2_eligible_ge2_claims": 227,
+      "r2_any_claim": 429,
+      "multi_chunk": 0,
+      "short_answer_bold": 69,
+      "short_answer_before_dash": 76,
+      "short_answer_whole": 180,
+      "short_answer_explanation_only": 173,
+      "short_answer_none": 1
+    }
+  ],
+  "preregistered_rule": "R1 F2c unsupported AUROC >= 0.75, CI > 0.5",
+  "decision": {
+    "r1_decl": {
+      "F2c_unsupported_auroc": 0.6122800371913634,
+      "ci": [
+        0.5485287738577213,
+        0.6723850737554308
+      ],
+      "passes": false
+    },
+    "r1_qa": {
+      "F2c_unsupported_auroc": 0.6116946175832502,
+      "ci": [
+        0.536203746002741,
+        0.6816200324412003
+      ],
+      "passes": false
+    }
+  },
+  "proceed_to_full": false,
+  "note": "threshold-free; no calibration fitted; F2 rows are offline counterfactuals"
+}

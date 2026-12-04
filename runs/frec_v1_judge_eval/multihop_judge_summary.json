@@ -1,0 +1,251 @@
+{
+  "provenance": {
+    "verdict_rows": 600,
+    "unique_keys": 600,
+    "duplicates": 0,
+    "matched_episodes": 600,
+    "unmatched_verdicts": 0
+  },
+  "rows": [
+    {
+      "tag": "an_opus55",
+      "method": "reject_all",
+      "n": 100,
+      "silent": 0,
+      "accepted": 0,
+      "detected": 0,
+      "residual": 0,
+      "risk": null
+    },
+    {
+      "tag": "an_opus55",
+      "method": "deterministic",
+      "n": 100,
+      "silent": 0,
+      "accepted": 0,
+      "detected": 0,
+      "residual": 0,
+      "risk": null
+    },
+    {
+      "tag": "an_opus55",
+      "method": "flat_mean",
+      "n": 100,
+      "silent": 0,
+      "accepted": 0,
+      "detected": 0,
+      "residual": 0,
+      "risk": null
+    },
+    {
+      "tag": "an_opus55",
+      "method": "frec",
+      "n": 100,
+      "silent": 0,
+      "accepted": 0,
+      "detected": 0,
+      "residual": 0,
+      "risk": null
+    },
+    {
+      "tag": "dsv4pro",
+      "method": "reject_all",
+      "n": 100,
+      "silent": 35,
+      "accepted": 0,
+      "detected": 35,
+      "residual": 0,
+      "risk": null
+    },
+    {
+      "tag": "dsv4pro",
+      "method": "deterministic",
+      "n": 100,
+      "silent": 35,
+      "accepted": 1,
+      "detected": 35,
+      "residual": 0,
+      "risk": 0.0
+    },
+    {
+      "tag": "dsv4pro",
+      "method": "flat_mean",
+      "n": 100,
+      "silent": 35,
+      "accepted": 2,
+      "detected": 34,
+      "residual": 1,
+      "risk": 0.5
+    },
+    {
+      "tag": "dsv4pro",
+      "method": "frec",
+      "n": 100,
+      "silent": 35,
+      "accepted": 1,
+      "detected": 35,
+      "residual": 0,
+      "risk": 0.0
+    },
+    {
+      "tag": "fw_kimik3",
+      "method": "reject_all",
+      "n": 100,
+      "silent": 82,
+      "accepted": 0,
+      "detected": 82,
+      "residual": 0,
+      "risk": null
+    },
+    {
+      "tag": "fw_kimik3",
+      "method": "deterministic",
+      "n": 100,
+      "silent": 82,
+      "accepted": 2,
+      "detected": 82,
+      "residual": 0,
+      "risk": 0.0
+    },
+    {
+      "tag": "fw_kimik3",
+      "method": "flat_mean",
+      "n": 100,
+      "silent": 82,
+      "accepted": 2,
+      "detected": 82,
+      "residual": 0,
+      "risk": 0.0
+    },
+    {
+      "tag": "fw_kimik3",
+      "method": "frec",
+      "n": 100,
+      "silent": 82,
+      "accepted": 2,
+      "detected": 82,
+      "residual": 0,
+      "risk": 0.0
+    },
+    {
+      "tag": "fw_qwen38",
+      "method": "reject_all",
+      "n": 100,
+      "silent": 99,
+      "accepted": 0,
+      "detected": 99,
+      "residual": 0,
+      "risk": null
+    },
+    {
+      "tag": "fw_qwen38",
+      "method": "deterministic",
+      "n": 100,
+      "silent": 99,
+      "accepted": 1,
+      "detected": 99,
+      "residual": 0,
+      "risk": 0.0
+    },
+    {
+      "tag": "fw_qwen38",
+      "method": "flat_mean",
+      "n": 100,
+      "silent": 99,
+      "accepted": 6,
+      "detected": 94,
+      "residual": 5,
+      "risk": 0.8333333333333334
+    },
+    {
+      "tag": "fw_qwen38",
+      "method": "frec",
+      "n": 100,
+      "silent": 99,
+      "accepted": 1,
+      "detected": 99,
+      "residual": 0,
+      "risk": 0.0
+    },
+    {
+      "tag": "glm53",
+      "method": "reject_all",
+      "n": 100,
+      "silent": 81,
+      "accepted": 0,
+      "detected": 81,
+      "residual": 0,
+      "risk": null
+    },
+    {
+      "tag": "glm53",
+      "method": "deterministic",
+      "n": 100,
+      "silent": 81,
+      "accepted": 1,
+      "detected": 81,
+      "residual": 0,
+      "risk": 0.0
+    },
+    {
+      "tag": "glm53",
+      "method": "flat_mean",
+      "n": 100,
+      "silent": 81,
+      "accepted": 2,
+      "detected": 80,
+      "residual": 1,
+      "risk": 0.5
+    },
+    {
+      "tag": "glm53",
+      "method": "frec",
+      "n": 100,
+      "silent": 81,
+      "accepted": 1,
+      "detected": 81,
+      "residual": 0,
+      "risk": 0.0
+    },
+    {
+      "tag": "oa_gpt61",
+      "method": "reject_all",
+      "n": 100,
+      "silent": 42,
+      "accepted": 0,
+      "detected": 42,
+      "residual": 0,
+      "risk": null
+    },
+    {
+      "tag": "oa_gpt61",
+      "method": "deterministic",
+      "n": 100,
+      "silent": 42,
+      "accepted": 0,
+      "detected": 42,
+      "residual": 0,
+      "risk": null
+    },
+    {
+      "tag": "oa_gpt61",
+      "method": "flat_mean",
+      "n": 100,
+      "silent": 42,
+      "accepted": 0,
+      "detected": 42,
+      "residual": 0,
+      "risk": null
+    },
+    {
+      "tag": "oa_gpt61",
+      "method": "frec",
+      "n": 100,
+      "silent": 42,
+      "accepted": 0,
+      "detected": 42,
+      "residual": 0,
+      "risk": null
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+policy,threshold,dev_f1_n,dev_budget,dev_recovered_n,heldout_n,n_retained,recovered_n,heldout_f1_n,additional_silent,silent_total,detection,overall_coverage
+strict,0.9722222222222222,720,0,2,246,231,0,246,0,105,1.0,0.4735772357723577
+balanced,0.9722222222222222,720,0,2,246,231,0,246,0,105,1.0,0.4735772357723577
+relaxed,0.9142857142857143,720,3,11,246,234,3,246,0,105,1.0,0.4796747967479675

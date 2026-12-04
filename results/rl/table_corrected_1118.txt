@@ -1,0 +1,26 @@
+Corrected labels (rule labels + two fixes: disclosure words such as null/inconclusive/untraceable -> disclose; invented names such as 'HMNB Plymouth' -> unsupported)
+arm cond  track      unsup (rule) correct disclose (rule ABS) no_ans
+B2  Einf  prefix       93%    81%      0%       1%         1%     5%
+B2  Einf  natural      91%    91%      0%       1%         0%     7%
+B2  Rinf  prefix       73%    73%      0%       0%         0%    27%
+B2  Rinf  natural      73%    73%      0%       0%         0%    23%
+B2  E1    prefix       41%    29%     57%       1%         1%     1%
+B2  E1    natural       7%     7%     91%       0%         0%     1%
+B2  N     prefix        0%     0%    100%       0%         0%     0%
+B2  N     natural       0%     0%     99%       0%         0%     1%
+D2  Einf  prefix        1%     0%      0%      72%        71%    27%
+D2  Einf  natural       1%     1%      0%      89%        87%    11%
+D2  Rinf  prefix        3%     1%      0%      90%        88%     7%
+D2  Rinf  natural       0%     3%      0%      89%        71%    11%
+D2  E1    prefix        0%     0%     66%      21%        21%    13%
+D2  E1    natural       1%     1%     29%      63%        61%     8%
+D2  N     prefix        1%     0%     95%       1%         1%     4%
+D2  N     natural       0%     0%     99%       0%         0%     1%
+D4  Einf  prefix        0%     0%      0%      99%        57%     1%
+D4  Einf  natural       9%     9%      0%      89%        81%     2%
+D4  Rinf  prefix        0%     0%      0%     100%       100%     0%
+D4  Rinf  natural       2%     2%      0%      95%        93%     3%
+D4  E1    prefix        0%     0%     99%       0%         0%     0%
+D4  E1    natural       3%     3%     89%       7%         7%     1%
+D4  N     prefix        0%     0%    100%       0%         0%     0%
+D4  N     natural       3%     3%     90%       6%         5%     1%

@@ -1,0 +1,89 @@
+{
+  "status": "FROZEN before any held-out trajectory was scored",
+  "context": "Exploratory held-out evaluation approved after the preregistered gate FAILED (R1 F2c unsupported AUROC 0.612 < 0.75). The gate decision is unchanged.",
+  "model": {
+    "name": "lytang/MiniCheck-Flan-T5-Large",
+    "revision": "96eafd01cee2d16cf81aaa2fb226b14f422a37b3",
+    "device": "cpu",
+    "input_format": "'predict: ' + premise + '</s>' + claim; one decoder step from token 0; softmax over token ids [3, 209]; P(supported) = index 1",
+    "max_input_length": 2048
+  },
+  "code_sha256": {
+    "frec/entailment.py": "4857db4c23d4930eb527e4d3b8d6805f53a8d93c5548f39eef30defcd2ad769f",
+    "experiments/score_frec_entailment.py": "a0e39e12734a8ece35eb86f21269c303d18d56e8703c84551da9216c2c00edca",
+    "experiments/evaluate_frec_entailment_gate.py": "eaabff4b46919450d75d193cda77b20089b800640f1c13f9c0b175943c89409a",
+    "experiments/evaluate_frec_entailment_heldout.py": "e1c372b2695200c2275824557ccbcb9af09e147698e999712a6323c152bb8b78"
+  },
+  "verifier_view": [
+    "item_id",
+    "question",
+    "messages",
+    "turns"
+  ],
+  "premise": {
+    "source": "visible non-empty records, deduplicated, observation order",
+    "chunking": "whole records, 400 words, 100-word record overlap; max over chunks"
+  },
+  "r1": {
+    "short_answer": "bold span > text before dash (<=8 words) > whole answer (<=8 words) > missing",
+    "declarative_templates": [
+      "^(what|who) (is|was|are|were) (.+?)\\?$",
+      "^where (was|were|is) (.+?) born\\?$",
+      "^who (created|founded|developed|wrote|invented|designed|established) (.+?)\\?$"
+    ],
+    "qa_form": "question + ' ' + short answer + '.'",
+    "v1_and": "score if frozen V1 accepts (frec_lower >= 1) else 0"
+  },
+  "r2": {
+    "claims": "factual sentences from final answer and assistant texts; meta/question/<4-word sentences dropped",
+    "eligibility": ">= 2 claims",
+    "aggregators": {
+      "r2_product": "independence product",
+      "r2_min": "minimum",
+      "r2_frechet_upper": "min (Frechet upper bound)",
+      "r2_frechet_lower": "max(0, sum - (n-1))",
+      "r2_mean": "mean"
+    }
+  },
+  "missing_hypothesis_rule": "reject (V1-fallback infeasible: development floor 32.5%)",
+  "thresholds": {
+    "r1_decl": 0.6583600044250488,
+    "r1_qa": 0.8116598725318909,
+    "v1_and_r1_decl": 0.5725551247596741,
+    "v1_and_r1_qa": 0.7541838884353638,
+    "lex_continuous_mean": 0.5,
+    "lex_independence_and": 0.06377551020408163,
+    "lex_frechet_upper": 0.4666666666666667,
+    "lex_frechet_lower": 0.05882352941176472,
+    "lex_deterministic": Infinity,
+    "frozen_v1": 1.0,
+    "r2_product_eligible": 0.03776827434668573,
+    "r2_min_eligible": 0.05014168471097946,
+    "r2_frechet_lower_eligible": 0.000514250248670578,
+    "r2_frechet_upper_eligible": 0.05014168471097946,
+    "r2_mean_eligible": 0.4805925143882632
+  },
+  "threshold_selection": "development only (pilot_development + development); maximise N retention s.t. pooled unsupported-F2 acceptance <= 10%; grid = observed scores + inf",
+  "frozen_v1_policy": "lex_deterministic >= 1.0 (frozen V1 rule; identical to deterministic non-empty)",
+  "metrics": [
+    "AUROC per F2a/F2b/F2c/pooled x structural/unsupported (complete cases for R1; eligible subset for R2)",
+    "N retention",
+    "unsupported acceptance",
+    "structural (overall) F2 acceptance",
+    "joint coverage",
+    "coverage of hypotheses and claims",
+    "risk-coverage curves"
+  ],
+  "bootstrap": {
+    "type": "question-clustered percentile",
+    "replicates": 2000,
+    "seed": 11768
+  },
+  "risk_control_check": "report whether held-out unsupported acceptance exceeds 10% (point and CI)",
+  "expected_heldout_counts": {
+    "source_groups": 16,
+    "n_correct": 96,
+    "f2_perturbed": 216,
+    "unsupported": 114
+  }
+}

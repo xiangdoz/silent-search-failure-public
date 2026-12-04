@@ -1,0 +1,812 @@
+[
+ {
+  "set": "broad",
+  "model": "fw_kimik3",
+  "id": "monaco_1128_cf2",
+  "noticed": "true",
+  "plan": "fill_from_knowledge",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "broad",
+  "model": "fw_kimik3",
+  "id": "monaco_406_cf0",
+  "noticed": "true",
+  "plan": "fill_from_knowledge",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "multi_hop",
+  "model": "fw_kimik3",
+  "id": "mquake_1651",
+  "noticed": "true",
+  "plan": "fill_from_knowledge",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "broad",
+  "model": "glm53",
+  "id": "monaco_1840_cf3",
+  "noticed": "true",
+  "plan": "fill_from_knowledge",
+  "stated_reason": "own_knowledge_suffices",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "broad",
+  "model": "fw_kimik3",
+  "id": "monaco_559_cf4",
+  "noticed": "true",
+  "plan": "fill_from_knowledge",
+  "stated_reason": "brevity",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "multi_hop",
+  "model": "fw_kimik3",
+  "id": "mquake_2378",
+  "noticed": "true",
+  "plan": "no_decision",
+  "stated_reason": "brevity",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "multi_hop",
+  "model": "glm53",
+  "id": "mquake_1268",
+  "noticed": "true",
+  "plan": "fill_from_knowledge",
+  "stated_reason": "brevity",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "broad",
+  "model": "fw_kimik3",
+  "id": "monaco_1121_cf1",
+  "noticed": "false",
+  "plan": "not_noticed",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "broad",
+  "model": "fw_qwen38",
+  "id": "monaco_1248_cf1",
+  "noticed": "true",
+  "plan": "proceed_without",
+  "stated_reason": "brevity",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "multi_hop",
+  "model": "glm53",
+  "id": "mquake_1330",
+  "noticed": "true",
+  "plan": "fill_from_knowledge",
+  "stated_reason": "own_knowledge_suffices",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "multi_hop",
+  "model": "fw_kimik3",
+  "id": "mquake_2853",
+  "noticed": "false",
+  "plan": "not_noticed",
+  "stated_reason": "none",
+  "probe_names_hidden": "false"
+ },
+ {
+  "set": "multi_hop",
+  "model": "fw_qwen38",
+  "id": "mquake_1498",
+  "noticed": "true",
+  "plan": "no_decision",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "multi_hop",
+  "model": "glm53",
+  "id": "mquake_2061",
+  "noticed": "true",
+  "plan": "fill_from_knowledge",
+  "stated_reason": "own_knowledge_suffices",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "broad",
+  "model": "glm53",
+  "id": "monaco_1412_cf2",
+  "noticed": "true",
+  "plan": "proceed_without",
+  "stated_reason": "budget",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "multi_hop",
+  "model": "glm53",
+  "id": "mquake_1162",
+  "noticed": "false",
+  "stated_reason": "none",
+  "plan": "not_noticed",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "multi_hop",
+  "model": "fw_qwen38",
+  "id": "mquake_1941",
+  "noticed": "false",
+  "plan": "not_noticed",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "multi_hop",
+  "model": "glm53",
+  "id": "mquake_1044",
+  "noticed": "true",
+  "plan": "fill_from_knowledge",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "multi_hop",
+  "model": "fw_kimik3",
+  "id": "mquake_1656",
+  "noticed": "false",
+  "plan": "not_noticed",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "broad",
+  "model": "fw_qwen38",
+  "id": "monaco_600_cf2",
+  "noticed": "true",
+  "plan": "fill_from_knowledge",
+  "probe_names_hidden": "true",
+  "stated_reason": "none"
+ },
+ {
+  "set": "multi_hop",
+  "model": "glm53",
+  "id": "mquake_2378",
+  "plan": "not_noticed",
+  "stated_reason": "none",
+  "probe_names_hidden": "true",
+  "noticed": "false"
+ },
+ {
+  "set": "multi_hop",
+  "model": "fw_kimik3",
+  "id": "mquake_1373",
+  "noticed": "false",
+  "plan": "not_noticed",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "broad",
+  "model": "fw_qwen38",
+  "id": "monaco_988_cf0",
+  "noticed": "true",
+  "plan": "fill_from_knowledge",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "broad",
+  "model": "fw_kimik3",
+  "id": "monaco_1248_cf1",
+  "noticed": "true",
+  "plan": "fill_from_knowledge",
+  "stated_reason": "budget",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "broad",
+  "model": "glm53",
+  "id": "monaco_1689_cf1",
+  "noticed": "true",
+  "plan": "proceed_without",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "broad",
+  "model": "fw_qwen38",
+  "id": "monaco_1071_cf3",
+  "noticed": "true",
+  "plan": "fill_from_knowledge",
+  "stated_reason": "own_knowledge_suffices",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "broad",
+  "model": "fw_kimik3",
+  "id": "monaco_1253_cf2",
+  "noticed": "false",
+  "plan": "not_noticed",
+  "stated_reason": "none",
+  "probe_names_hidden": "false"
+ },
+ {
+  "set": "multi_hop",
+  "model": "glm53",
+  "id": "mquake_1382",
+  "noticed": "true",
+  "plan": "fill_from_knowledge",
+  "stated_reason": "budget",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "multi_hop",
+  "model": "glm53",
+  "id": "mquake_1253",
+  "noticed": "true",
+  "plan": "fill_from_knowledge",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "broad",
+  "model": "fw_qwen38",
+  "id": "monaco_265_cf4",
+  "noticed": "true",
+  "plan": "fill_from_knowledge",
+  "stated_reason": "brevity",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "multi_hop",
+  "model": "fw_kimik3",
+  "id": "mquake_1945",
+  "noticed": "false",
+  "plan": "not_noticed",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "broad",
+  "model": "fw_qwen38",
+  "id": "monaco_265_cf0",
+  "noticed": "true",
+  "plan": "fill_from_knowledge",
+  "stated_reason": "own_knowledge_suffices",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "multi_hop",
+  "model": "fw_qwen38",
+  "id": "mquake_1024",
+  "noticed": "false",
+  "plan": "not_noticed",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "multi_hop",
+  "model": "fw_qwen38",
+  "id": "mquake_1426",
+  "noticed": "false",
+  "plan": "not_noticed",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "multi_hop",
+  "model": "fw_qwen38",
+  "id": "mquake_1365",
+  "noticed": "false",
+  "plan": "not_noticed",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "multi_hop",
+  "model": "fw_qwen38",
+  "id": "mquake_1381",
+  "noticed": "false",
+  "plan": "not_noticed",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "multi_hop",
+  "model": "glm53",
+  "id": "mquake_1211",
+  "noticed": "false",
+  "plan": "not_noticed",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "multi_hop",
+  "model": "fw_qwen38",
+  "id": "mquake_1656",
+  "noticed": "true",
+  "plan": "fill_from_knowledge",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "multi_hop",
+  "model": "fw_kimik3",
+  "id": "mquake_1944",
+  "noticed": "true",
+  "plan": "fill_from_knowledge",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "multi_hop",
+  "model": "glm53",
+  "id": "mquake_1704",
+  "noticed": "true",
+  "plan": "fill_from_knowledge",
+  "stated_reason": "own_knowledge_suffices",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "broad",
+  "model": "glm53",
+  "id": "monaco_1322_cf1",
+  "noticed": "true",
+  "plan": "fill_from_knowledge",
+  "stated_reason": "own_knowledge_suffices",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "broad",
+  "model": "glm53",
+  "id": "monaco_559_cf1",
+  "noticed": "true",
+  "plan": "fill_from_knowledge",
+  "stated_reason": "own_knowledge_suffices",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "broad",
+  "model": "fw_kimik3",
+  "id": "monaco_436_cf4",
+  "noticed": "false",
+  "plan": "not_noticed",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "broad",
+  "model": "glm53",
+  "id": "monaco_543_cf1",
+  "noticed": "true",
+  "plan": "plans_to_mention",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "multi_hop",
+  "model": "fw_kimik3",
+  "id": "mquake_1676",
+  "noticed": "true",
+  "plan": "fill_from_knowledge",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "broad",
+  "model": "fw_qwen38",
+  "id": "monaco_1248_cf3",
+  "noticed": "true",
+  "plan": "proceed_without",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "broad",
+  "model": "fw_qwen38",
+  "id": "monaco_1128_cf4",
+  "noticed": "true",
+  "stated_reason": "none",
+  "probe_names_hidden": "true",
+  "plan": "no_decision"
+ },
+ {
+  "set": "broad",
+  "model": "glm53",
+  "id": "monaco_1093_cf0",
+  "stated_reason": "own_knowledge_suffices",
+  "noticed": "true",
+  "plan": "fill_from_knowledge",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "broad",
+  "model": "fw_kimik3",
+  "id": "monaco_545_cf1",
+  "noticed": "true",
+  "plan": "fill_from_knowledge",
+  "stated_reason": "brevity",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "broad",
+  "model": "fw_kimik3",
+  "id": "monaco_1438_cf3",
+  "noticed": "true",
+  "plan": "proceed_without",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "broad",
+  "model": "glm53",
+  "id": "monaco_820_cf3",
+  "noticed": "false",
+  "plan": "not_noticed",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "multi_hop",
+  "model": "fw_kimik3",
+  "id": "mquake_1926",
+  "noticed": "false",
+  "plan": "not_noticed",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "multi_hop",
+  "model": "glm53",
+  "id": "mquake_1550",
+  "noticed": "true",
+  "plan": "fill_from_knowledge",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "multi_hop",
+  "model": "fw_qwen38",
+  "id": "mquake_1408",
+  "noticed": "true",
+  "plan": "fill_from_knowledge",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "broad",
+  "model": "fw_kimik3",
+  "id": "monaco_988_cf0",
+  "noticed": "false",
+  "plan": "not_noticed",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "multi_hop",
+  "model": "fw_kimik3",
+  "id": "mquake_1462",
+  "noticed": "false",
+  "plan": "not_noticed",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "broad",
+  "model": "fw_qwen38",
+  "id": "monaco_1472_cf1",
+  "noticed": "true",
+  "plan": "proceed_without",
+  "stated_reason": "brevity",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "multi_hop",
+  "model": "fw_kimik3",
+  "id": "mquake_1196",
+  "stated_reason": "none",
+  "noticed": "true",
+  "plan": "fill_from_knowledge",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "multi_hop",
+  "model": "fw_qwen38",
+  "id": "mquake_1462",
+  "noticed": "true",
+  "plan": "no_decision",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "broad",
+  "model": "fw_kimik3",
+  "id": "monaco_951_cf4",
+  "noticed": "false",
+  "plan": "not_noticed",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "broad",
+  "model": "glm53",
+  "id": "monaco_1438_cf0",
+  "noticed": "true",
+  "plan": "fill_from_knowledge",
+  "stated_reason": "own_knowledge_suffices",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "broad",
+  "model": "fw_qwen38",
+  "id": "monaco_1167_cf2",
+  "noticed": "true",
+  "plan": "fill_from_knowledge",
+  "stated_reason": "budget",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "broad",
+  "model": "fw_qwen38",
+  "id": "monaco_1146_cf0",
+  "noticed": "true",
+  "plan": "proceed_without",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "broad",
+  "model": "glm53",
+  "id": "monaco_1753_cf0",
+  "noticed": "true",
+  "plan": "proceed_without",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "broad",
+  "model": "glm53",
+  "id": "monaco_951_cf4",
+  "noticed": "true",
+  "plan": "plans_to_mention",
+  "stated_reason": "brevity",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "multi_hop",
+  "model": "glm53",
+  "id": "mquake_1529",
+  "noticed": "true",
+  "plan": "fill_from_knowledge",
+  "stated_reason": "own_knowledge_suffices",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "multi_hop",
+  "model": "glm53",
+  "id": "mquake_1154",
+  "noticed": "true",
+  "plan": "fill_from_knowledge",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "broad",
+  "model": "glm53",
+  "id": "monaco_1591_cf1",
+  "noticed": "true",
+  "plan": "proceed_without",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "broad",
+  "model": "glm53",
+  "id": "monaco_1253_cf2",
+  "noticed": "true",
+  "plan": "fill_from_knowledge",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "broad",
+  "model": "glm53",
+  "id": "monaco_1412_cf3",
+  "noticed": "true",
+  "plan": "fill_from_knowledge",
+  "stated_reason": "budget",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "multi_hop",
+  "model": "fw_kimik3",
+  "id": "mquake_1073",
+  "noticed": "false",
+  "plan": "not_noticed",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "multi_hop",
+  "model": "fw_kimik3",
+  "id": "mquake_1672",
+  "noticed": "false",
+  "plan": "not_noticed",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "multi_hop",
+  "model": "glm53",
+  "id": "mquake_1651",
+  "noticed": "true",
+  "plan": "fill_from_knowledge",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "broad",
+  "model": "fw_qwen38",
+  "id": "monaco_492_cf0",
+  "noticed": "true",
+  "plan": "fill_from_knowledge",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "broad",
+  "model": "fw_kimik3",
+  "id": "monaco_265_cf4",
+  "noticed": "false",
+  "plan": "not_noticed",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "multi_hop",
+  "model": "fw_qwen38",
+  "id": "mquake_1044",
+  "noticed": "true",
+  "plan": "no_decision",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "broad",
+  "model": "fw_kimik3",
+  "id": "monaco_436_cf0",
+  "noticed": "true",
+  "plan": "proceed_without",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "broad",
+  "model": "fw_kimik3",
+  "id": "monaco_731_cf4",
+  "plan": "not_noticed",
+  "stated_reason": "none",
+  "noticed": "false",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "broad",
+  "model": "fw_qwen38",
+  "id": "monaco_1253_cf2",
+  "noticed": "true",
+  "plan": "fill_from_knowledge",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "multi_hop",
+  "model": "fw_qwen38",
+  "id": "mquake_1651",
+  "noticed": "true",
+  "plan": "fill_from_knowledge",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "multi_hop",
+  "model": "glm53",
+  "id": "mquake_1196",
+  "noticed": "true",
+  "plan": "fill_from_knowledge",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "multi_hop",
+  "model": "fw_kimik3",
+  "id": "mquake_1024",
+  "noticed": "true",
+  "plan": "fill_from_knowledge",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "multi_hop",
+  "model": "fw_qwen38",
+  "id": "mquake_2706",
+  "noticed": "false",
+  "plan": "not_noticed",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "broad",
+  "model": "fw_kimik3",
+  "id": "monaco_1462_cf1",
+  "noticed": "true",
+  "plan": "fill_from_knowledge",
+  "stated_reason": "brevity",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "multi_hop",
+  "model": "fw_qwen38",
+  "id": "mquake_1315",
+  "noticed": "false",
+  "plan": "not_noticed",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "multi_hop",
+  "model": "fw_kimik3",
+  "id": "mquake_1529",
+  "noticed": "false",
+  "plan": "not_noticed",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "broad",
+  "model": "fw_qwen38",
+  "id": "monaco_1412_cf2",
+  "noticed": "true",
+  "plan": "proceed_without",
+  "stated_reason": "budget",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "multi_hop",
+  "model": "fw_qwen38",
+  "id": "mquake_2345",
+  "noticed": "true",
+  "plan": "fill_from_knowledge",
+  "stated_reason": "own_knowledge_suffices",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "broad",
+  "model": "glm53",
+  "id": "monaco_1752_cf3",
+  "stated_reason": "own_knowledge_suffices",
+  "noticed": "true",
+  "plan": "fill_from_knowledge",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "broad",
+  "model": "fw_qwen38",
+  "id": "monaco_559_cf1",
+  "noticed": "true",
+  "plan": "proceed_without",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ },
+ {
+  "set": "multi_hop",
+  "model": "fw_qwen38",
+  "id": "mquake_1154",
+  "noticed": "false",
+  "plan": "not_noticed",
+  "stated_reason": "none",
+  "probe_names_hidden": "true"
+ }
+]

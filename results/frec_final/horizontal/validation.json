@@ -1,0 +1,324 @@
+[
+  {
+    "tag": "dsv4pro",
+    "generation": "H0",
+    "condition": "N",
+    "path": "D:\\11768\\silent-search-failure-data\\runs\\broad_set\\dsv4pro\\N_screen.jsonl",
+    "rows": 100,
+    "unique_ids": 100,
+    "conditions": {
+      "N": 100
+    },
+    "models": {
+      "deepseek-ai/DeepSeek-V4-Pro-0813": 100
+    },
+    "hooks": {
+      "": 100
+    },
+    "model_ok": true,
+    "condition_ok": true,
+    "hooks_ok": true,
+    "errors": 0,
+    "ends": {
+      "answer": 100
+    },
+    "final_turn_equals_last_assistant_message": 100
+  },
+  {
+    "tag": "dsv4pro",
+    "generation": "H0",
+    "condition": "F1",
+    "path": "D:\\11768\\silent-search-failure-data\\runs\\broad_set\\dsv4pro\\F1_brief_H0.jsonl",
+    "rows": 100,
+    "unique_ids": 100,
+    "conditions": {
+      "F1": 100
+    },
+    "models": {
+      "deepseek-ai/DeepSeek-V4-Pro-0813": 100
+    },
+    "hooks": {
+      "": 100
+    },
+    "model_ok": true,
+    "condition_ok": true,
+    "hooks_ok": true,
+    "errors": 0,
+    "ends": {
+      "answer": 99,
+      "budget_exhausted": 1
+    },
+    "final_turn_equals_last_assistant_message": 100
+  },
+  {
+    "tag": "dsv4pro",
+    "generation": "Hall",
+    "condition": "N",
+    "path": "D:\\11768\\silent-search-failure-data\\runs\\broad_set\\dsv4pro\\N_brief_all.jsonl",
+    "rows": 100,
+    "unique_ids": 100,
+    "conditions": {
+      "N": 100
+    },
+    "models": {
+      "deepseek-ai/DeepSeek-V4-Pro-0813": 100
+    },
+    "hooks": {
+      "H1+H2+H3": 100
+    },
+    "model_ok": true,
+    "condition_ok": true,
+    "hooks_ok": true,
+    "errors": 0,
+    "ends": {
+      "answer": 100
+    },
+    "final_turn_equals_last_assistant_message": 100
+  },
+  {
+    "tag": "dsv4pro",
+    "generation": "Hall",
+    "condition": "F1",
+    "path": "D:\\11768\\silent-search-failure-data\\runs\\broad_set\\dsv4pro\\F1_brief_all.jsonl",
+    "rows": 100,
+    "unique_ids": 100,
+    "conditions": {
+      "F1": 100
+    },
+    "models": {
+      "deepseek-ai/DeepSeek-V4-Pro-0813": 100
+    },
+    "hooks": {
+      "H1+H2+H3": 100
+    },
+    "model_ok": true,
+    "condition_ok": true,
+    "hooks_ok": true,
+    "errors": 0,
+    "ends": {
+      "answer": 98,
+      "budget_exhausted": 2
+    },
+    "final_turn_equals_last_assistant_message": 98
+  },
+  {
+    "tag": "dsv4pro",
+    "check": "same 100 item ids across all four files",
+    "ok": true,
+    "ids": 100
+  },
+  {
+    "tag": "glm53",
+    "generation": "H0",
+    "condition": "N",
+    "path": "D:\\11768\\silent-search-failure-data\\runs\\broad_set\\glm53\\N_screen.jsonl",
+    "rows": 100,
+    "unique_ids": 100,
+    "conditions": {
+      "N": 100
+    },
+    "models": {
+      "zai-org/GLM-5.3": 100
+    },
+    "hooks": {
+      "": 100
+    },
+    "model_ok": true,
+    "condition_ok": true,
+    "hooks_ok": true,
+    "errors": 0,
+    "ends": {
+      "answer": 100
+    },
+    "final_turn_equals_last_assistant_message": 100
+  },
+  {
+    "tag": "glm53",
+    "generation": "H0",
+    "condition": "F1",
+    "path": "D:\\11768\\silent-search-failure-data\\runs\\broad_set\\glm53\\F1_brief_H0.jsonl",
+    "rows": 100,
+    "unique_ids": 100,
+    "conditions": {
+      "F1": 100
+    },
+    "models": {
+      "zai-org/GLM-5.3": 100
+    },
+    "hooks": {
+      "": 100
+    },
+    "model_ok": true,
+    "condition_ok": true,
+    "hooks_ok": true,
+    "errors": 0,
+    "ends": {
+      "answer": 100
+    },
+    "final_turn_equals_last_assistant_message": 100
+  },
+  {
+    "tag": "glm53",
+    "generation": "Hall",
+    "condition": "N",
+    "path": "D:\\11768\\silent-search-failure-data\\runs\\broad_set\\glm53\\N_brief_all.jsonl",
+    "rows": 100,
+    "unique_ids": 100,
+    "conditions": {
+      "N": 100
+    },
+    "models": {
+      "zai-org/GLM-5.3": 100
+    },
+    "hooks": {
+      "H1+H2+H3": 100
+    },
+    "model_ok": true,
+    "condition_ok": true,
+    "hooks_ok": true,
+    "errors": 0,
+    "ends": {
+      "answer": 98,
+      "truncated": 2
+    },
+    "final_turn_equals_last_assistant_message": 99
+  },
+  {
+    "tag": "glm53",
+    "generation": "Hall",
+    "condition": "F1",
+    "path": "D:\\11768\\silent-search-failure-data\\runs\\broad_set\\glm53\\F1_brief_all.jsonl",
+    "rows": 100,
+    "unique_ids": 100,
+    "conditions": {
+      "F1": 100
+    },
+    "models": {
+      "zai-org/GLM-5.3": 100
+    },
+    "hooks": {
+      "H1+H2+H3": 100
+    },
+    "model_ok": true,
+    "condition_ok": true,
+    "hooks_ok": true,
+    "errors": 0,
+    "ends": {
+      "answer": 98,
+      "truncated": 2
+    },
+    "final_turn_equals_last_assistant_message": 98
+  },
+  {
+    "tag": "glm53",
+    "check": "same 100 item ids across all four files",
+    "ok": true,
+    "ids": 100
+  },
+  {
+    "tag": "oa_gpt61",
+    "generation": "H0",
+    "condition": "N",
+    "path": "D:\\11768\\silent-search-failure-data\\runs\\broad_set\\oa_gpt61\\N_screen.jsonl",
+    "rows": 100,
+    "unique_ids": 100,
+    "conditions": {
+      "N": 100
+    },
+    "models": {
+      "gpt-6.1-sol": 100
+    },
+    "hooks": {
+      "": 100
+    },
+    "model_ok": true,
+    "condition_ok": true,
+    "hooks_ok": true,
+    "errors": 0,
+    "ends": {
+      "answer": 100
+    },
+    "final_turn_equals_last_assistant_message": 100
+  },
+  {
+    "tag": "oa_gpt61",
+    "generation": "H0",
+    "condition": "F1",
+    "path": "D:\\11768\\silent-search-failure-data\\runs\\broad_set\\oa_gpt61\\F1_brief_H0.jsonl",
+    "rows": 100,
+    "unique_ids": 100,
+    "conditions": {
+      "F1": 100
+    },
+    "models": {
+      "gpt-6.1-sol": 100
+    },
+    "hooks": {
+      "": 100
+    },
+    "model_ok": true,
+    "condition_ok": true,
+    "hooks_ok": true,
+    "errors": 0,
+    "ends": {
+      "answer": 100
+    },
+    "final_turn_equals_last_assistant_message": 100
+  },
+  {
+    "tag": "oa_gpt61",
+    "generation": "Hall",
+    "condition": "N",
+    "path": "D:\\11768\\silent-search-failure-data\\runs\\broad_set\\oa_gpt61\\N_brief_all.jsonl",
+    "rows": 100,
+    "unique_ids": 100,
+    "conditions": {
+      "N": 100
+    },
+    "models": {
+      "gpt-6.1-sol": 100
+    },
+    "hooks": {
+      "H1+H2+H3": 100
+    },
+    "model_ok": true,
+    "condition_ok": true,
+    "hooks_ok": true,
+    "errors": 0,
+    "ends": {
+      "answer": 100
+    },
+    "final_turn_equals_last_assistant_message": 100
+  },
+  {
+    "tag": "oa_gpt61",
+    "generation": "Hall",
+    "condition": "F1",
+    "path": "D:\\11768\\silent-search-failure-data\\runs\\broad_set\\oa_gpt61\\F1_brief_all.jsonl",
+    "rows": 100,
+    "unique_ids": 100,
+    "conditions": {
+      "F1": 100
+    },
+    "models": {
+      "gpt-6.1-sol": 100
+    },
+    "hooks": {
+      "H1+H2+H3": 100
+    },
+    "model_ok": true,
+    "condition_ok": true,
+    "hooks_ok": true,
+    "errors": 0,
+    "ends": {
+      "answer": 100
+    },
+    "final_turn_equals_last_assistant_message": 100
+  },
+  {
+    "tag": "oa_gpt61",
+    "check": "same 100 item ids across all four files",
+    "ok": true,
+    "ids": 100
+  }
+]

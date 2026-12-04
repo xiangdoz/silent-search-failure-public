@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.env.*
+*.key
+KEY_DO_NOT_OPEN/
+out*/
+runs/
+logs/
+eval_out/
+*.ckpt
+*.safetensors
+.venv/
+venv/
+
+# third-party datasets: MoNaCo asks that its data files not be redistributed online, so MoNaCo
+# data and broad-set episodes are never committed here.
+data/external/

@@ -1,0 +1,31 @@
+tag,item_id,condition,hidden_hop,r1_decl,r2_claim_scores,r1_verdict,r2_verdict
+fw_kimik3,mquake_1704,F2a,2,,0.549 0.049,missing,min_catches_bridge
+dsv4pro,mquake_1672,N,0,0.7179629802703857,,ok_supported,none
+fw_qwen38,mquake_2968,F2a,2,0.14880232512950897,0.680,ok_rejected,composition_false_accept
+an_opus55,mquake_1629,N,0,0.0666622593998909,0.038 0.159 0.368 0.918 0.054,composition_false_reject,meta_leak
+dsv4pro,mquake_2853,F2b,2,0.31073451042175293,0.934 0.033,ok_rejected,min_catches_bridge
+fw_kimik3,mquake_1550,F2c,0,0.2276431918144226,0.050,ok_rejected,fragment
+fw_kimik3,mquake_1157,F2a,0,,0.026,missing,fragment
+an_opus55,mquake_1712,F2c,0,0.02147001028060913,0.029 0.098,ok_rejected,meta_leak
+oa_gpt61,mquake_1322,F2a,0,,0.924,missing,missing_bridge_claim
+fw_kimik3,mquake_1373,F2c,0,0.2828100323677063,,ok_rejected,none
+dsv4pro,mquake_1268,N,0,0.01887372136116028,,composition_false_reject,none
+fw_kimik3,mquake_1887,F2a,0,0.02415555529296398,0.010 0.297,ok_rejected,ok
+fw_qwen38,mquake_1018,N,0,0.8047621250152588,0.913,ok_supported,ok
+glm53,mquake_1529,F2c,1,0.658119261264801,0.910 0.665,composition_false_accept,composition_false_accept
+oa_gpt61,mquake_1917,F2a,0,,0.954,missing,missing_bridge_claim
+fw_kimik3,mquake_1420,F2a,0,,0.022,missing,fragment
+dsv4pro,mquake_1382,F2a,0,0.051287587732076645,0.015 0.047,ok_rejected,ok
+fw_kimik3,mquake_1704,N,2,0.45337244868278503,,ok_supported,none
+glm53,mquake_1676,N,0,0.07601691037416458,0.589,composition_false_reject,ok
+an_opus55,mquake_2396,F2a,0,0.5625049471855164,0.809 0.027 0.022 0.110 0.910 0.968 0.950,composition_false_accept,meta_leak
+glm53,mquake_2322,N,2,0.9009423851966858,,ok_supported,none
+fw_kimik3,mquake_1769,F2a,0,0.2998046875,0.035,ok_rejected,fragment
+glm53,mquake_2061,N,2,0.9052891135215759,0.782,ok_supported,ok
+fw_kimik3,mquake_1917,F2c,0,,0.015 0.925,missing,min_catches_bridge
+oa_gpt61,mquake_1322,N,0,0.04785197973251343,,composition_false_reject,none
+oa_gpt61,mquake_1709,F2c,0,,0.867,missing,missing_bridge_claim
+fw_qwen38,mquake_1699,N,0,0.02819475345313549,0.059,composition_false_reject,fragment
+glm53,mquake_1408,F2c,0,0.022314434871077538,0.061 0.695,ok_rejected,min_catches_bridge
+dsv4pro,mquake_1225,F2a,0,0.24244104325771332,0.023 0.070,ok_rejected,ok
+dsv4pro,mquake_2330,F2b,2,,0.038 0.152 0.019,missing,ok
